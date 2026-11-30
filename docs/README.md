@@ -34,6 +34,7 @@
 | 文件 | 来源 |
 | --- | --- |
 | [P4_QUALITY_REPORT.md](../report/P4_QUALITY_REPORT.md) / [HTML](../report/P4_QUALITY_REPORT.html) | `backend/scripts/build_quality_report.py` 汇总 150 条质量套件 |
+| [PERFORMANCE_LOG.md](../report/PERFORMANCE_LOG.md) | 各轮调试前后的性能变化、阶段对比与复跑波动 |
 | [p4_quality_results.json](../report/p4_quality_results.json) | 汇总指标与各 suite 结果索引 |
 | [p4_e2e_results.json](../report/p4_e2e_results.json) | `backend/scripts/eval_p4.py --suite e2e` |
 | [p4_tools_results.json](../report/p4_tools_results.json) | `backend/scripts/eval_p4.py --suite tools` |

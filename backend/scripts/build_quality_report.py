@@ -307,6 +307,9 @@ def build_markdown() -> str:
                  "策略边界、写操作最终状态、安全合规与可观测性；不覆盖真实流量分布、并发压测、"
                  "长期稳定性与人工话术评审。")
     lines.append("")
+    lines.append("> 各轮调试前后的性能变化（旧代理 P95 18.6s / 最大 97.3s → 当前 P95 2.20s / 最大 2.50s）"
+                 "见 [PERFORMANCE_LOG.md](PERFORMANCE_LOG.md)。")
+    lines.append("")
     lines.append("## 1. 权威依据：为什么这套评估可信")
     lines.append("")
     lines.append("没有直接跑公开数据集的题面，而是把三个客服 Agent 权威基准的**评测契约**迁移到 P4：")
@@ -769,6 +772,7 @@ code{{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size
 <section class="section">
   <h2>结论先行</h2>
   <div class="callout green"><strong>功能质量达到可交付基线。</strong> 五个 suite 全部通过，未发现 P0/P1 功能缺陷；写操作不是「回复里说成功」，而是从 PostgreSQL 复核订单状态、地址字段、工单类型与补偿金额。上线前仍需补 pass^k 稳定性、真实流量 shadow eval 与并发压测。</div>
+  <div class="callout" style="margin-top:10px">性能调试时间线：旧代理 P95 18.6s / 最大 97.3s → 当前 P95 2.20s / 最大 2.50s；各轮变更与复跑波动见 <a href="PERFORMANCE_LOG.md">PERFORMANCE_LOG.md</a>。</div>
   <div class="grid-2" style="margin-top:14px">
     <div class="card">
       <div class="donut-wrap">

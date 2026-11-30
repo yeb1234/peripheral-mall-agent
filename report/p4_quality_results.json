@@ -4,7 +4,7 @@
     "project": "P4F Agent 电商 / P4Gear",
     "scope": "仅 P4 自身；P3 跑分库、P6 文案为 interface_only，不计业务成功",
     "mode": "suite-batched（五个 suite 独立 setup / 执行 / cleanup）",
-    "generated_at": "2026-11-30T22:02:25+08:00",
+    "generated_at": "2026-11-30T22:17:47+08:00",
     "started_at": "2026-11-30T22:00:42+08:00",
     "finished_at": "2026-11-30T22:02:20+08:00",
     "base": "http://127.0.0.1:8000",

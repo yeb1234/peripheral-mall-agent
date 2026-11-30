@@ -546,11 +546,12 @@ python scripts\build_quality_report.py</pre>
       <div class="q"><button>多 Agent 的上下文怎么传？<span class="chev">›</span></button><div class="a">共享 AgentState（messages / observations / memory_context）+ 会话级记忆。跨域只传必要的槽位与结论，不搬全量历史，避免越传越乱。</div></div>
       <div class="q"><button>如果模型坚持要调退款工具怎么办？<span class="chev">›</span></button><div class="a">它调不到——售后 Agent 的工具清单里没有退款类工具。就算通过提示词让 Supervisor 转给售后，executor 的身份闸、策略闸、二次确认还在。</div></div>
       <div class="q"><button>这套东西的性能开销？<span class="chev">›</span></button><div class="a">限流与去重都是一次 Redis 读写；注入扫描是本地正则 + 最多 2 次 base64 解码，微秒级。真正的开销在 LLM，安全层不是瓶颈。</div></div>
+      <div class="q"><button>从旧慢代理切到官方 Flash，性能变化多大？<span class="chev">›</span></button><div class="a">切换前 150 条 P95 18.6s、最大 97.3s；切到 <b>api.deepseek.com + deepseek-flash 非思考模式</b>，并去掉串行间隔、收紧重试，修复 3 个模型行为回归后，首轮 150 条降到 P95 2.02s、最大 2.57s；main 复跑为 P95 2.20s、最大 2.50s。平均 626ms 是因为 47/54 走规则短路，纯 LLM 7 条平均 1.91s。完整时间线见 <code>report/PERFORMANCE_LOG.md</code>。</div></div>
       <div class="q"><button>有什么没做到的？<span class="chev">›</span></button><div class="a">三条：注入识别不是 100%，靠的是「模型没有写权限」兜底；SSE 的 429 只能靠 error 事件承载；Redis 分支代码写了但本机没起容器实测。这些我都会主动说。</div></div>
     </div>
   </section>
 
-  <footer>P4Gear 电商客服 Agent · 150 条质量套件 · <a href="report/P4_QUALITY_REPORT.html">完整质量报告</a> · 数据可用 backend/scripts/eval_p4.py 复跑</footer>
+  <footer>P4Gear 电商客服 Agent · 150 条质量套件 · <a href="report/P4_QUALITY_REPORT.html">完整质量报告</a> · <a href="report/PERFORMANCE_LOG.md">性能调试记录</a> · 数据可用 backend/scripts/eval_p4.py 复跑</footer>
 </div>
 
 <script>

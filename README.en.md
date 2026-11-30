@@ -208,7 +208,7 @@ P4Gear/
 | Static scan | `python backend/scripts/security_scan.py --strict` | 111 files, 0 FAIL / 3 WARN |
 | Frontend build | `npm run build` (frontend) | exit 0 |
 
-Full quality report: [report/P4_QUALITY_REPORT.md](report/P4_QUALITY_REPORT.md) (HTML version alongside). HTML delivery demo: [p4gear-agent-demo.html](p4gear-agent-demo.html).
+Full quality report: [report/P4_QUALITY_REPORT.md](report/P4_QUALITY_REPORT.md) (HTML version alongside). Performance debugging log: [report/PERFORMANCE_LOG.md](report/PERFORMANCE_LOG.md). HTML delivery demo: [p4gear-agent-demo.html](p4gear-agent-demo.html).
 
 Performance baseline (local machine, 10 concurrent, 100 requests): product endpoint 303.8 rps, P50 29.8 ms, P95 55.8 ms, 0 errors; vector search 2.7 rps, P50 1.8 s — the bottleneck is online embedding per query, while pgvector itself answers in milliseconds. Reports are in [report](report/).
 

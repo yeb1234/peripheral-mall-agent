@@ -7,6 +7,7 @@
 | 文件 | 内容 |
 | --- | --- |
 | `P4_QUALITY_REPORT.md` / `P4_QUALITY_REPORT.html` | 150 条质量套件的汇总报告（人读版） |
+| `PERFORMANCE_LOG.md` | 各轮调试前后的性能变化、阶段对比、路径拆分与复跑波动 |
 | `p4_quality_results.json` | 汇总指标、五个 suite 的索引与运行元数据 |
 | `p4_e2e_results.json` | E2E 对话 54/54 |
 | `p4_tools_results.json` | 工具注册与契约 35/35 |
