@@ -210,7 +210,7 @@ P4Gear/
 | 静态扫描 | `python backend/scripts/security_scan.py --strict` | 111 文件 0 FAIL / 3 WARN |
 | 前端构建 | `npm run build`（frontend） | exit 0 |
 
-完整质量报告：[report/P4_QUALITY_REPORT.md](report/P4_QUALITY_REPORT.md)（HTML 版同名）。性能调试记录：[report/PERFORMANCE_LOG.md](report/PERFORMANCE_LOG.md)。HTML 交付演示：[p4gear-agent-demo.html](p4gear-agent-demo.html)。
+完整质量报告：[report/P4_QUALITY_REPORT.md](report/P4_QUALITY_REPORT.md)（HTML 版同名）。性能调试记录：[report/PERFORMANCE_LOG.md](report/PERFORMANCE_LOG.md)。功能演示页：[p4gear-agent-demo.html](p4gear-agent-demo.html)。
 
 性能基线（本机，10 并发 100 请求）：商品接口 303.8 rps、P50 29.8ms、P95 55.8ms、0 错误；向量检索 2.7 rps、P50 1.8s，瓶颈在每次查询的在线 embedding，pgvector 本身为毫秒级。报告在 [report](report/)。
 
