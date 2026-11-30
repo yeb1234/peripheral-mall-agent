@@ -1,5 +1,5 @@
 """
-全量演示测试：一次跑完「工具能力 + 安全链路 + 核心话术 + 前端构建」，产出 JSON 报告。
+辅助冒烟测试：一次跑完「22 条工具/话术 + 安全链路 + 前端构建」，产出 JSON 报告。
 
 产物：
     report/test_report.json      机器可读，前端演示页与发布说明引用它
@@ -236,7 +236,7 @@ def main() -> int:
     (DOCS / "test_report.json").write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
 
     md = [
-        "# 全量测试报告", "",
+        "# 冒烟测试报告（22 条，辅助）", "",
         f"- 生成时间：{started}",
         f"- 环境：{health.get('llm_provider')} / cache={health.get('cache')} / nlu={health.get('nlu_mode')}",
         f"- 用例：{total} 条，通过 {ok}，跳过 {skipped}，失败 {failed}",

@@ -1,7 +1,7 @@
 {
   "meta": {
-    "started_at": "2026-11-30T21:49:08+08:00",
-    "finished_at": "2026-11-30T21:49:15+08:00",
+    "started_at": "2026-11-30T22:01:50+08:00",
+    "finished_at": "2026-11-30T22:01:58+08:00",
     "base": "http://127.0.0.1:8000",
     "suite": "nlu",
     "python": "3.11.9"
@@ -454,7 +454,7 @@
               "name": "NLU-13.queue_len",
               "status": "PASS",
               "ok": true,
-              "detail": "queue=[('insale', '查询当前订单的物流进度'), ('presale', '查询 KB-PRO87 的价格')]"
+              "detail": "queue=[('insale', '查询当前订单的物流进度'), ('presale', '查询键盘 KB-PRO87 的价格')]"
             },
             {
               "name": "NLU-13.queue_intents",
@@ -474,12 +474,12 @@
             "sub_intents": [
               {
                 "intent": "presale",
-                "goal": "查询 KB-PRO87 的价格",
+                "goal": "查询键盘 KB-PRO87 的价格",
                 "rewritten": "查询键盘 KB-PRO87 的价格"
               }
             ],
             "needs_clarify": false,
-            "reason": "主诉求为查订单物流（insale），「另外」引出 KB-PRO87 价格咨询，拆为子意图"
+            "reason": "主诉求为查订单物流，属售中；「另外」引出 KB-PRO87 价格咨询，拆为售前子意图"
           },
           "source": "llm"
         },
@@ -520,11 +520,11 @@
               {
                 "intent": "aftersale",
                 "goal": "咨询商品保修时长",
-                "rewritten": "咨询商品的保修时长"
+                "rewritten": "咨询商品的保修期限是多久"
               }
             ],
             "needs_clarify": false,
-            "reason": "主诉求为退货，保修时长咨询作为子意图拆出"
+            "reason": "主诉求为退货，保修时长属售前咨询，按提及顺序拆为子意图"
           },
           "source": "llm"
         },
@@ -556,7 +556,7 @@
           "nlu": {
             "rewritten": "预算 1500 元配一套外设",
             "intent": "presale",
-            "confidence": 0.82,
+            "confidence": 0.88,
             "slots": {
               "topic": "预算 1500 元配一套外设"
             },
@@ -568,7 +568,7 @@
               }
             ],
             "needs_clarify": false,
-            "reason": "主诉求是预算 1500 元配一套外设；「另外」引出 MS-ULTRA 价格，拆为子意图，型号不并入主 slots"
+            "reason": "主诉求是预算 1500 元配一套外设；「另外」引出 MS-ULTRA 价格，拆为子意图，不并入主 rewritten 和主 slots"
           },
           "source": "llm"
         },
@@ -613,7 +613,7 @@
               }
             ],
             "needs_clarify": false,
-            "reason": "主诉求为改地址，子诉求为查物流，同属售中域按顺序拆分"
+            "reason": "主诉求为改地址（已下单信号，判 insale），「再查下物流」拆为子意图"
           },
           "source": "llm"
         },

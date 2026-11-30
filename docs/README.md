@@ -40,7 +40,7 @@
 | [p4_nlu_results.json](../report/p4_nlu_results.json) | `backend/scripts/eval_p4.py --suite nlu` |
 | [p4_security_results.json](../report/p4_security_results.json) | `backend/scripts/eval_p4.py --suite security` |
 | [p4_system_results.json](../report/p4_system_results.json) | `backend/scripts/eval_p4.py --suite system` |
-| [test_report.md](../report/test_report.md) / [test_report.json](../report/test_report.json) | `backend/scripts/probe_full.py` 对话全量 |
+| [test_report.md](../report/test_report.md) / [test_report.json](../report/test_report.json) | `backend/scripts/probe_full.py` 历史 22 条冒烟（辅助） |
 | [bridge_test_report.json](../report/bridge_test_report.json) | `backend/scripts/probe_bridge.py` 跨系统桥接 |
 | [source_test_report.json](../report/source_test_report.json) | `backend/scripts/probe_sources.py` 信源路由 |
 | [loadtest_products.json](../report/loadtest_products.json) | `backend/scripts/loadtest.py --target products` |

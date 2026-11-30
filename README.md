@@ -129,7 +129,10 @@ npm run dev -- --port 5173
 | `DATABASE_URL` | `sqlite+aiosqlite:///./p4agent.db` | 业务库；生产用 `postgresql+asyncpg://...` |
 | `CACHE_BACKEND` | `memory` | `redis` 时启用限流、去重、确认锁 |
 | `REDIS_URL` | `redis://localhost:6379/0` | Compose 内为 `redis:6379/0`，宿主为 12600 |
-| `LLM_BACKEND` | `mock` | `openai` 接任意 OpenAI 协议端点 |
+| `LLM_BACKEND` | `mock` | `openai` 接任意 OpenAI 协议端点；Compose 默认 `openai` |
+| `OPENAI_BASE_URL` | `https://api.deepseek.com` | DeepSeek 官方端点 |
+| `OPENAI_MODEL` | `deepseek-flash` | 官方 V4.1 Flash 服务名 |
+| `LLM_THINKING_MODE` | `disabled` | `disabled` 走非思考最快模式；官方端点才注入 `thinking` |
 | `PGVECTOR_ENABLED` | `false` | 开启向量索引与检索 |
 | `PGVECTOR_DIM` | `1024` | 与 embedding 模型一致；换模型需重建表 |
 | `STORAGE_DIR` | `storage` | 文件资产根目录 |
@@ -204,7 +207,7 @@ P4Gear/
 | 跨系统桥接 | `python backend/scripts/probe_bridge.py` | 13/13 |
 | 信源路由 | `python backend/scripts/probe_sources.py` | 7/7 |
 | 结构自检 | `python backend/scripts/check_structure.py` | 0 ERROR / 9 WARN |
-| 静态扫描 | `python backend/scripts/security_scan.py --strict` | 110 文件 0 FAIL / 3 WARN |
+| 静态扫描 | `python backend/scripts/security_scan.py --strict` | 111 文件 0 FAIL / 3 WARN |
 | 前端构建 | `npm run build`（frontend） | exit 0 |
 
 完整质量报告：[report/P4_QUALITY_REPORT.md](report/P4_QUALITY_REPORT.md)（HTML 版同名）。HTML 交付演示：[p4gear-agent-demo.html](p4gear-agent-demo.html)。

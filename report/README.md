@@ -16,7 +16,7 @@
 
 ## 辅助报告
 
-`test_report.*`、`bridge_test_report.json`、`source_test_report.json`、`loadtest_*.json` 是早期探针与压测产物，保留用于对照；当前质量门以 `p4_*` 与 `P4_QUALITY_REPORT.*` 为准。
+`test_report.*`、`bridge_test_report.json`、`source_test_report.json`、`loadtest_*.json`、`p4_smoke_results.json` 是辅助冒烟与压测产物，保留用于对照；当前质量门以 `p4_*` 与 `P4_QUALITY_REPORT.*` 为准。
 
 ## 生成方式
 

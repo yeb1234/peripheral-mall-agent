@@ -127,7 +127,10 @@ API keys live **only** in `backend/.env` (`OPENAI_API_KEY`, `LOCAL_LLM_API_KEY`,
 | `DATABASE_URL` | `sqlite+aiosqlite:///./p4agent.db` | Business database; use `postgresql+asyncpg://...` in production |
 | `CACHE_BACKEND` | `memory` | `redis` enables rate limiting, dedup and confirmation locks |
 | `REDIS_URL` | `redis://localhost:6379/0` | `redis:6379/0` inside Compose, 12600 on the host |
-| `LLM_BACKEND` | `mock` | `openai` for any OpenAI-protocol endpoint |
+| `LLM_BACKEND` | `mock` | `openai` for any OpenAI-protocol endpoint; Compose defaults to `openai` |
+| `OPENAI_BASE_URL` | `https://api.deepseek.com` | Official DeepSeek endpoint |
+| `OPENAI_MODEL` | `deepseek-flash` | Official V4.1 Flash service name |
+| `LLM_THINKING_MODE` | `disabled` | `disabled` uses the fastest non-thinking mode; only injected for the official endpoint |
 | `PGVECTOR_ENABLED` | `false` | Enable vector index and retrieval |
 | `PGVECTOR_DIM` | `1024` | Must match the embedding model; changing it requires a table rebuild |
 | `STORAGE_DIR` | `storage` | Root directory for file assets |
@@ -202,7 +205,7 @@ P4Gear/
 | Cross-system bridge | `python backend/scripts/probe_bridge.py` | 13/13 |
 | Source routing | `python backend/scripts/probe_sources.py` | 7/7 |
 | Structure self-check | `python backend/scripts/check_structure.py` | 0 ERROR / 9 WARN |
-| Static scan | `python backend/scripts/security_scan.py --strict` | 110 files, 0 FAIL / 3 WARN |
+| Static scan | `python backend/scripts/security_scan.py --strict` | 111 files, 0 FAIL / 3 WARN |
 | Frontend build | `npm run build` (frontend) | exit 0 |
 
 Full quality report: [report/P4_QUALITY_REPORT.md](report/P4_QUALITY_REPORT.md) (HTML version alongside). HTML delivery demo: [p4gear-agent-demo.html](p4gear-agent-demo.html).

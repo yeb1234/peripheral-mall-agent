@@ -603,7 +603,7 @@ async def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--suite", default="all", choices=["all", "e2e", "tools", "nlu", "security", "system"])
     ap.add_argument("--limit", type=int, default=0)
-    ap.add_argument("--out", default=str(ROOT.parent / "report" / "p4_quality_results.json"))
+    ap.add_argument("--out", default="")
     ap.add_argument("--skip-setup", action="store_true")
     ap.add_argument("--no-cleanup", action="store_true")
     args = ap.parse_args()
@@ -635,7 +635,12 @@ async def main() -> int:
         "suites": all_suites,
         "summary": summarize(all_suites),
     }
-    out_path = Path(args.out)
+    if args.out:
+        out_path = Path(args.out)
+    elif args.suite == "all":
+        out_path = ROOT.parent / "report" / "p4_quality_results.json"
+    else:
+        out_path = ROOT.parent / "report" / f"p4_{args.suite}_results.json"
     out_path.parent.mkdir(parents=True, exist_ok=True)
     out_path.write_text(json.dumps(out, ensure_ascii=False, indent=2), encoding="utf-8")
 

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>P4 电商客服 Agent · 交付演示</title>
+<title>P4Gear 电商客服 Agent · 交付演示</title>
 <style>
   :root{
     --bg:#f2f6fc; --card:#ffffff; --line:#e2e9f3; --text:#0f172a; --muted:#5f6f85;
@@ -135,8 +135,8 @@
   <div class="kpis">
     <div class="kpi"><b>150<small>项</small></b><span>质量套件全过（E2E 54 / 工具 35 / NLU 24 / 安全 36 / 系统 1）</span></div>
     <div class="kpi"><b>54/54<small></small></b><span>真实对话 E2E 用例，190 条断言</span></div>
-    <div class="kpi"><b>2.02<small>s</small></b><span>E2E P95 延迟（P50 135ms）</span></div>
-    <div class="kpi"><b>0<small>FAIL</small></b><span>静态扫描 110 文件（3 条设计内 WARN）</span></div>
+    <div class="kpi"><b>2.20<small>s</small></b><span>E2E P95 延迟（P50 119ms）</span></div>
+    <div class="kpi"><b>0<small>FAIL</small></b><span>静态扫描 111 文件（3 条设计内 WARN）</span></div>
   </div>
 
   <nav class="tabs" role="tablist">
@@ -288,7 +288,7 @@
           <div><b>36</b><span>动态用例 PASS</span></div>
           <div><b>0</b><span>静态 FAIL</span></div>
           <div><b>3</b><span>设计内 WARN</span></div>
-          <div><b>110</b><span>扫描文件</span></div>
+          <div><b>111</b><span>扫描文件</span></div>
         </div>
         <div class="tbl-wrap">
           <table>
@@ -520,7 +520,7 @@ python scripts\build_quality_report.py</pre>
       <h2>90 秒口播 <button class="copy" data-copy="pitch">复制</button></h2>
       <p id="pitch" style="font-size:13.2px;line-height:1.85;color:#27405e;margin:8px 0 0">
         这个项目一开始只有写操作的六道关，对话入口其实是敞开的——我拿 buyer_id=buyer_demo 就能拿到演示买家的五张订单。后来我按「前置、中置、后置」补了三段：前置做归一化和注入识别，零宽、全角、base64 夹带都覆盖；中置做身份签名、会话归属、身份加 IP 双维度限流，还有基于 Redis 的语义去重；后置做出参脱敏和口径拦截。
-        我没有只写代码，配了两个可复跑的脚本：静态扫描 110 个文件 0 FAIL，动态 36 项用例全过——注入样本转人工、跨会话伪造 403、同句和近义问句 deduped、token 覆盖 body 都实测过。
+        我没有只写代码，配了两个可复跑的脚本：静态扫描 111 个文件 0 FAIL，动态 36 项用例全过——注入样本转人工、跨会话伪造 403、同句和近义问句 deduped、token 覆盖 body 都实测过。
         我觉得最值得讲的不是规则多，而是权限不靠提示词：注入真被绕过了，写操作还是过不了六道关。这也是我拆三个 sub-agent 的原因——售前拿不到退款工具，模型再怎么说也没用。
       </p>
     </div>
@@ -550,7 +550,7 @@ python scripts\build_quality_report.py</pre>
     </div>
   </section>
 
-  <footer>P4 电商客服 Agent · 本地实测快照 · 数据可用 scripts/probe_full.py 复跑</footer>
+  <footer>P4Gear 电商客服 Agent · 150 条质量套件 · <a href="report/P4_QUALITY_REPORT.html">完整质量报告</a> · 数据可用 backend/scripts/eval_p4.py 复跑</footer>
 </div>
 
 <script>
