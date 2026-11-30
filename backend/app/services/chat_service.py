@@ -9,6 +9,7 @@
 from __future__ import annotations
 
 import json
+import logging
 import uuid
 
 from sqlalchemy import select
@@ -20,6 +21,7 @@ from app.agents.tools.base import ToolContext
 from app.agents.tools.executor import execute_confirmed
 from app.config import settings
 from app.core import auth, query_dedup, rate_limit
+from app.core import observability as obs
 from app.core.audit import audit
 from app.core.errors import AppError, ErrorCode, fallback_response
 from app.core.security import guard_output, strip_injection
@@ -30,6 +32,8 @@ from app.core.session_manager import (
 )
 from app.db.models import Message, Session
 from app.services import memory_service as mem
+
+logger = logging.getLogger("chat")
 
 
 async def _get_session(db, session_id: str | None) -> Session:
@@ -55,8 +59,8 @@ def _public_nlu(result: dict) -> dict:
     }
 
 
-async def chat_turn(db, *, session_id: str | None, buyer_id: str, channel: str, message: str,
-                    client_ip: str = "", identity_mode: str = "unsigned") -> dict:
+async def _chat_turn_impl(db, *, session_id: str | None, buyer_id: str, channel: str, message: str,
+                          client_ip: str = "", identity_mode: str = "unsigned") -> dict:
     # ---- 入口限流：身份 + IP 双维度，防止换 buyer_id 绕过单身份配额 ----
     checks: list[tuple[str, str, int, int]] = []
     if client_ip:
@@ -172,6 +176,8 @@ async def chat_turn(db, *, session_id: str | None, buyer_id: str, channel: str, 
                        "handoff": result.get("handoff"),
                        "error_code": result.get("error_code"),
                        "nlu": _public_nlu(result),
+                       # 消息落库即带 trace_id：DB 里的每一轮都能反查 Langfuse 整条链路
+                       "trace_id": obs.current_trace_id(),
                    }, ensure_ascii=False)))
     await db.commit()
 
@@ -241,6 +247,63 @@ async def chat_turn(db, *, session_id: str | None, buyer_id: str, channel: str, 
     return payload
 
 
+async def chat_turn(db, *, session_id: str | None, buyer_id: str, channel: str, message: str,
+                    client_ip: str = "", identity_mode: str = "unsigned",
+                    trace_id: str | None = None, trace_meta: dict | None = None) -> dict:
+    """对外主入口：开一轮 trace → 跑原逻辑 → 回填 trace_id / trace_url / token 统计。
+
+    跨系统调用方可用 `traceparent` / `X-Trace-Id` 传 trace，或用 `X-Task-Id`
+    让本轮与已有任务对齐；不传则新建。这样「P4 对话 ↔ P3 跑分 ↔ P6 工单」
+    在 Langfuse 里是同一棵树，不再靠 task_id + 日志时间去猜。
+    """
+    meta = dict(trace_meta or {})
+    with obs.turn(
+        "chat.turn",
+        trace_id=trace_id,
+        session_id=session_id,
+        user_id=buyer_id or "anonymous",
+        input={"message": (message or "")[:500]} if obs.capture_enabled() else None,
+        tags=[channel or "web", identity_mode or "unsigned"],
+        metadata={"channel": channel, "identity_mode": identity_mode, **meta},
+    ) as turn:
+        if meta.get("task_id"):
+            turn.annotate(task_id=meta["task_id"])
+        try:
+            payload = await _chat_turn_impl(
+                db, session_id=session_id, buyer_id=buyer_id, channel=channel,
+                message=message, client_ip=client_ip, identity_mode=identity_mode,
+            )
+        except Exception as exc:  # noqa: BLE001 - 标红后原样抛（入口限流/身份闸）
+            turn.annotate(error_code=type(exc).__name__)
+            raise
+
+        # 任务号在 impl 内部才生成，这里补写到 trace 元数据，UI 可按 task_id 搜
+        turn.annotate(
+            task_id=payload.get("task_id"),
+            session_id=payload.get("session_id"),
+            intent=payload.get("intent"),
+            error_code=payload.get("error_code"),
+            deduped=payload.get("deduped"),
+        )
+        payload["trace_id"] = turn.trace_id
+        payload["trace_url"] = obs.trace_url(turn.trace_id)
+        payload["tokens"] = dict(turn.usage)
+        turn.set_output({
+            "intent": payload.get("intent"),
+            "task_id": payload.get("task_id"),
+            "deduped": payload.get("deduped"),
+            "error_code": payload.get("error_code"),
+            "response": (payload.get("response") or "")[:300],
+            "tokens": dict(turn.usage),
+        })
+        logger.info(
+            "chat_turn task_id=%s trace_id=%s session=%s intent=%s tokens=%s deduped=%s",
+            payload.get("task_id"), turn.trace_id, payload.get("session_id"),
+            payload.get("intent"), turn.usage, payload.get("deduped"),
+        )
+        return payload
+
+
 async def verify_session(db, session_id: str, phone_last4: str) -> dict:
     sess = (await db.execute(select(Session).where(Session.id == session_id))).scalar_one_or_none()
     if not sess:
@@ -251,6 +314,49 @@ async def verify_session(db, session_id: str, phone_last4: str) -> dict:
 
 
 async def confirm_action(db, session_id: str, confirm_id: str, approve: bool) -> dict:
+    """确认卡执行入口：接回出卡那一轮的 trace，记录 tool.confirm_execute 子 span。"""
+    pending: dict = {}
+    try:
+        from app.services import agent_cache
+
+        pending = await agent_cache.get_json_value(f"confirm:{confirm_id}") or {}
+    except Exception:  # noqa: BLE001 - 读缓存失败不阻塞执行，trace 另起
+        pending = {}
+    trace_id = pending.get("trace_id") or obs.new_trace_id(seed=f"confirm:{confirm_id}")
+
+    with obs.turn(
+        "chat.confirm",
+        trace_id=trace_id,
+        session_id=session_id,
+        input={"confirm_id": f"{confirm_id[:8]}…", "approve": bool(approve)},
+        metadata={
+            "confirm_id": confirm_id,
+            "approve": bool(approve),
+            "tool": pending.get("tool"),
+            "task_id": pending.get("task_id"),
+        },
+    ) as turn:
+        try:
+            out = await _confirm_action_impl(db, session_id, confirm_id, approve)
+        except Exception as exc:  # noqa: BLE001
+            turn.annotate(error_code=type(exc).__name__)
+            raise
+        out["trace_id"] = turn.trace_id
+        out["trace_url"] = obs.trace_url(turn.trace_id)
+        turn.annotate(session_id=session_id, confirm_id=confirm_id)
+        turn.set_output({
+            "ok": bool(out.get("ok")),
+            "handoff": bool(out.get("handoff")),
+            "observation": str(out.get("observation") or "")[:300],
+        })
+        logger.info(
+            "confirm_action confirm_id=%s trace_id=%s approve=%s ok=%s",
+            confirm_id[:8], turn.trace_id, approve, out.get("ok"),
+        )
+        return out
+
+
+async def _confirm_action_impl(db, session_id: str, confirm_id: str, approve: bool) -> dict:
     sess = (await db.execute(select(Session).where(Session.id == session_id))).scalar_one_or_none()
     if not sess:
         return {"ok": False, "observation": "会话不存在"}

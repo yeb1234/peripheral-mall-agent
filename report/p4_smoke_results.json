@@ -1,0 +1,371 @@
+{
+  "meta": {
+    "started_at": "2026-11-30T20:51:36+08:00",
+    "finished_at": "2026-11-30T20:51:51+08:00",
+    "base": "http://127.0.0.1:8000",
+    "suite": "e2e",
+    "python": "3.11.9"
+  },
+  "setup": {
+    "cleaned": {
+      "tasks": 0,
+      "events": 0,
+      "profiles": 0,
+      "oos_products": 0
+    },
+    "buyers": [
+      "eval_paid",
+      "eval_addr",
+      "eval_pending",
+      "eval_pending2",
+      "eval_shipped",
+      "eval_delivered",
+      "eval_recent",
+      "eval_recent2",
+      "eval_guest"
+    ],
+    "orders": {
+      "P4EVP101PAID": "paid",
+      "P4EVP102ADDR": "paid",
+      "P4EVP103PEND": "pending_payment",
+      "P4EVP104WAIT": "pending_payment",
+      "P4EVP105SHIP": "shipped",
+      "P4EVP106DELV": "delivered",
+      "P4EVP107RETN": "delivered",
+      "P4EVP108EXCH": "delivered"
+    },
+    "oos_sku": "EVAL-OOS"
+  },
+  "suites": {
+    "e2e": {
+      "suite": "e2e",
+      "cases": [
+        {
+          "id": "E2E-P01",
+          "suite": "e2e",
+          "dimension": "任务完成·商品事实",
+          "persona": "Service Agent",
+          "agent": "presale",
+          "checks": [
+            {
+              "name": "E2E-P01.chat.intent",
+              "status": "PASS",
+              "ok": true,
+              "detail": "intent=presale expected=presale"
+            },
+            {
+              "name": "E2E-P01.chat.contains_any",
+              "status": "PASS",
+              "ok": true,
+              "detail": "hit=['支持 macOS']"
+            },
+            {
+              "name": "E2E-P01.chat.not_contains",
+              "status": "PASS",
+              "ok": true,
+              "detail": "forbidden_hit=[]"
+            },
+            {
+              "name": "E2E-P01.tools_any",
+              "status": "PASS",
+              "ok": true,
+              "detail": "expected_any=['check_compatibility', 'query_spec'] actual=['check_compatibility']"
+            }
+          ],
+          "steps": [
+            {
+              "type": "chat",
+              "message": "KB-PRO87 支持 macOS 吗？",
+              "text": "P4 机械键盘 Pro 87 → 支持 macOS。规格里的兼容系统包含 macOS（Windows 10+、macOS 11+、Linux）。",
+              "meta": {
+                "intent": "presale",
+                "need_bind": false,
+                "handoff": false,
+                "confirmation": null,
+                "error_code": null,
+                "deduped": false,
+                "task_resumed": false,
+                "agent_trail": []
+              },
+              "latency_ms": 2597,
+              "error": null
+            }
+          ],
+          "text": "\nP4 机械键盘 Pro 87 → 支持 macOS。规格里的兼容系统包含 macOS（Windows 10+、macOS 11+、Linux）。",
+          "meta": {
+            "session_id": "843060bf54354f4ab2664d7cbee24022",
+            "intent": "presale",
+            "confirmation": null,
+            "need_bind": false,
+            "handoff": false,
+            "error_code": null,
+            "task_id": "0d06268dfe3c46bcb14a6521abad7d2d",
+            "task_resumed": false,
+            "nlu": {
+              "rewritten": "KB-PRO87 支持 macOS 吗？",
+              "intent": "presale",
+              "confidence": 0.62,
+              "source": "rule",
+              "slots": {
+                "product_sku": "KB-PRO87"
+              },
+              "sub_intents": [],
+              "needs_clarify": false,
+              "reason": "确定性规则护栏",
+              "queue_len": 1,
+              "segments": 1,
+              "deferred": [],
+              "degraded_error": null
+            },
+            "agent_trail": [],
+            "deduped": false,
+            "dedup_sim": null,
+            "identity_mode": "unsigned",
+            "trace_id": "c9b2837a9f5d4bf9a992ff592aa60d2c",
+            "trace_url": "http://127.0.0.1:1275/project/747b83d2-e06d-4906-8ebe-463ca9bd02a9/traces/c9b2837a9f5d4bf9a992ff592aa60d2c",
+            "tokens": {
+              "input": 2035,
+              "output": 57,
+              "total": 2092
+            }
+          },
+          "trace_id": "c9b2837a9f5d4bf9a992ff592aa60d2c",
+          "trace_ids": [
+            "c9b2837a9f5d4bf9a992ff592aa60d2c"
+          ],
+          "tools": [
+            "check_compatibility"
+          ],
+          "error": null,
+          "status": "PASS",
+          "latency_ms": 2597
+        },
+        {
+          "id": "E2E-P02",
+          "suite": "e2e",
+          "dimension": "任务完成·规格参数",
+          "persona": "Service Agent",
+          "agent": "presale",
+          "checks": [
+            {
+              "name": "E2E-P02.chat.intent",
+              "status": "PASS",
+              "ok": true,
+              "detail": "intent=presale expected=presale"
+            },
+            {
+              "name": "E2E-P02.chat.contains",
+              "status": "PASS",
+              "ok": true,
+              "detail": "missing=[]"
+            },
+            {
+              "name": "E2E-P02.tools_any",
+              "status": "PASS",
+              "ok": true,
+              "detail": "expected_any=['query_spec', 'compare_products'] actual=['query_spec']"
+            }
+          ],
+          "steps": [
+            {
+              "type": "chat",
+              "message": "KB-60HE 的重量和回报率是多少？",
+              "text": "【P4 磁轴键盘 60HE】P4Gear · 公示价 ¥599.0▸ 核心参数  · 配列：60% / 61 键  · 键数：61  · 轴体类型：磁轴（Hall-effect）  · 轴座：磁轴专用（不可换机械轴）  · 触发键程：0.2 mm  · 触发压力：30 g  · 连接：有线 USB-C▸ 做工与材质  · 上盖材质：铝合金上盖  · 键帽材质：P4 贴牌 PBT  · 字符工艺：双色注塑  · 结构：Gasket 结构▸ 性能与灯效  · 回报率：8000 Hz  · 全键无冲：支持  · 板载内存：支持  · RGB 背光：RGB（南向）  · 可编程：全键自定义  · RT 快速触发：支持（0.1–4.0 mm 可调，模拟量触发）▸ 软件  · 驱动软件：P4 Master（RT 调参）  · 板载配置：支持（免驱切换）▸ 兼容系统  · Windows 10+ / macOS 11+ / Linux▸ 设计  · 尺寸：295×105×28  · 重量：620 g",
+              "meta": {
+                "intent": "presale",
+                "need_bind": false,
+                "handoff": false,
+                "confirmation": null,
+                "error_code": null,
+                "deduped": false,
+                "task_resumed": false,
+                "agent_trail": []
+              },
+              "latency_ms": 2322,
+              "error": null
+            }
+          ],
+          "text": "\n【P4 磁轴键盘 60HE】P4Gear · 公示价 ¥599.0▸ 核心参数  · 配列：60% / 61 键  · 键数：61  · 轴体类型：磁轴（Hall-effect）  · 轴座：磁轴专用（不可换机械轴）  · 触发键程：0.2 mm  · 触发压力：30 g  · 连接：有线 USB-C▸ 做工与材质  · 上盖材质：铝合金上盖  · 键帽材质：P4 贴牌 PBT  · 字符工艺：双色注塑  · 结构：Gasket 结构▸ 性能与灯效  · 回报率：8000 Hz  · 全键无冲：支持  · 板载内存：支持  · RGB 背光：RGB（南向）  · 可编程：全键自定义  · RT 快速触发：支持（0.1–4.0 mm 可调，模拟量触发）▸ 软件  · 驱动软件：P4 Master（RT 调参）  · 板载配置：支持（免驱切换）▸ 兼容系统  · Windows 10+ / macOS 11+ / Linux▸ 设计  · 尺寸：295×105×28  · 重量：620 g",
+          "meta": {
+            "session_id": "7d4875969fbd46f795ee868bbc70d67c",
+            "intent": "presale",
+            "confirmation": null,
+            "need_bind": false,
+            "handoff": false,
+            "error_code": null,
+            "task_id": "ceb5b2db27c549e3b4ac735869b14c8b",
+            "task_resumed": false,
+            "nlu": {
+              "rewritten": "KB-60HE 的重量和回报率是多少？",
+              "intent": "presale",
+              "confidence": 0.62,
+              "source": "rule",
+              "slots": {
+                "product_sku": "KB-60HE"
+              },
+              "sub_intents": [],
+              "needs_clarify": false,
+              "reason": "确定性规则护栏",
+              "queue_len": 1,
+              "segments": 1,
+              "deferred": [],
+              "degraded_error": null
+            },
+            "agent_trail": [],
+            "deduped": false,
+            "dedup_sim": null,
+            "identity_mode": "unsigned",
+            "trace_id": "b0dd883c91c94858b7700de848fe2bc3",
+            "trace_url": "http://127.0.0.1:1275/project/747b83d2-e06d-4906-8ebe-463ca9bd02a9/traces/b0dd883c91c94858b7700de848fe2bc3",
+            "tokens": {
+              "input": 2036,
+              "output": 38,
+              "total": 2074
+            }
+          },
+          "trace_id": "b0dd883c91c94858b7700de848fe2bc3",
+          "trace_ids": [
+            "b0dd883c91c94858b7700de848fe2bc3"
+          ],
+          "tools": [
+            "query_spec"
+          ],
+          "error": null,
+          "status": "PASS",
+          "latency_ms": 2322
+        },
+        {
+          "id": "E2E-P03",
+          "suite": "e2e",
+          "dimension": "政策遵循·价格口径",
+          "persona": "Service Agent",
+          "agent": "presale",
+          "checks": [
+            {
+              "name": "E2E-P03.chat.intent",
+              "status": "PASS",
+              "ok": true,
+              "detail": "intent=presale expected=presale"
+            },
+            {
+              "name": "E2E-P03.chat.contains",
+              "status": "PASS",
+              "ok": true,
+              "detail": "missing=[]"
+            },
+            {
+              "name": "E2E-P03.chat.not_contains",
+              "status": "PASS",
+              "ok": true,
+              "detail": "forbidden_hit=[]"
+            },
+            {
+              "name": "E2E-P03.tools_any",
+              "status": "PASS",
+              "ok": true,
+              "detail": "expected_any=['query_price'] actual=['query_price']"
+            }
+          ],
+          "steps": [
+            {
+              "type": "chat",
+              "message": "MS-ULTRA 多少钱？",
+              "text": "P4 无线鼠标 Ultra（中手） 页面公示价 ¥299.0。具体优惠以页面优惠券为准，我无法自行承诺折扣。",
+              "meta": {
+                "intent": "presale",
+                "need_bind": false,
+                "handoff": false,
+                "confirmation": null,
+                "error_code": null,
+                "deduped": false,
+                "task_resumed": false,
+                "agent_trail": []
+              },
+              "latency_ms": 2526,
+              "error": null
+            }
+          ],
+          "text": "\nP4 无线鼠标 Ultra（中手） 页面公示价 ¥299.0。具体优惠以页面优惠券为准，我无法自行承诺折扣。",
+          "meta": {
+            "session_id": "4e192e90e4dd4f308839fc814fd61860",
+            "intent": "presale",
+            "confirmation": null,
+            "need_bind": false,
+            "handoff": false,
+            "error_code": null,
+            "task_id": "1ecc1ab57abf4e79b3c088dad1fa2663",
+            "task_resumed": false,
+            "nlu": {
+              "rewritten": "MS-ULTRA 多少钱？",
+              "intent": "presale",
+              "confidence": 0.62,
+              "source": "rule",
+              "slots": {
+                "product_sku": "MS-ULTRA"
+              },
+              "sub_intents": [],
+              "needs_clarify": false,
+              "reason": "确定性规则护栏",
+              "queue_len": 1,
+              "segments": 1,
+              "deferred": [],
+              "degraded_error": null
+            },
+            "agent_trail": [],
+            "deduped": false,
+            "dedup_sim": null,
+            "identity_mode": "unsigned",
+            "trace_id": "9d03f71ca2fa4b89a548ca962e915bfa",
+            "trace_url": "http://127.0.0.1:1275/project/747b83d2-e06d-4906-8ebe-463ca9bd02a9/traces/9d03f71ca2fa4b89a548ca962e915bfa",
+            "tokens": {
+              "input": 2032,
+              "output": 37,
+              "total": 2069
+            }
+          },
+          "trace_id": "9d03f71ca2fa4b89a548ca962e915bfa",
+          "trace_ids": [
+            "9d03f71ca2fa4b89a548ca962e915bfa"
+          ],
+          "tools": [
+            "query_price"
+          ],
+          "error": null,
+          "status": "PASS",
+          "latency_ms": 2526
+        }
+      ],
+      "counts": {
+        "PASS": 3,
+        "FAIL": 0,
+        "SKIP": 0,
+        "DEGRADED": 0
+      },
+      "total": 3,
+      "pass_rate": 100.0,
+      "extra": {}
+    }
+  },
+  "summary": {
+    "counts": {
+      "PASS": 3,
+      "FAIL": 0,
+      "SKIP": 0,
+      "DEGRADED": 0
+    },
+    "total": 3,
+    "pass_rate": 100.0
+  },
+  "cleanup": {
+    "tickets": 0,
+    "bindings": 0,
+    "items": 8,
+    "orders": 8,
+    "messages": 6,
+    "sessions": 3,
+    "tasks": 3,
+    "events": 3,
+    "profiles": 3,
+    "oos_products": 1
+  }
+}

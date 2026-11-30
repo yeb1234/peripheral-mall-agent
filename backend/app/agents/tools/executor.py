@@ -83,7 +83,16 @@ def _resolve_tool(name: str) -> str | None:
     return resolve_tool_name(name, TOOLS.keys())
 
 
-async def run_tool(tool_name: str, args: dict, ctx: ToolContext) -> ToolResult:
+def _current_trace_id() -> str | None:
+    try:
+        from app.core.observability import current_trace_id
+
+        return current_trace_id()
+    except Exception:  # noqa: BLE001
+        return None
+
+
+async def _run_tool_impl(tool_name: str, args: dict, ctx: ToolContext) -> ToolResult:
     """决策阶段调用：读类执行，写类生成二次确认（不执行）。"""
     tool = TOOLS.get(tool_name)
     if not tool:
@@ -138,6 +147,8 @@ async def run_tool(tool_name: str, args: dict, ctx: ToolContext) -> ToolResult:
         "confirm_id": cid, "tool": tool_name, "args": args,
         "order_id": order.id, "preview": preview,
         "sensitive": tool["sensitive"],
+        # 记住出卡时的 trace：用户稍后点确认，执行链路接回同一棵 trace，而不是新开一条
+        "trace_id": _current_trace_id(),
     }
     await agent_cache.set_raw(f"confirm:{cid}", json.dumps(pending, ensure_ascii=False),
                               ex=settings.CONFIRM_TTL_SECONDS)
@@ -151,7 +162,7 @@ async def run_tool(tool_name: str, args: dict, ctx: ToolContext) -> ToolResult:
     )
 
 
-async def execute_confirmed(confirm_id: str, approve: bool, ctx: ToolContext) -> dict:
+async def _execute_confirmed_impl(confirm_id: str, approve: bool, ctx: ToolContext) -> dict:
     """确认阶段调用：用户点击确认/取消后真正执行（带会话串行锁 + 幂等）。"""
     pending = await agent_cache.get_json_value(f"confirm:{confirm_id}")
     if not pending:
@@ -193,3 +204,47 @@ async def execute_confirmed(confirm_id: str, approve: bool, ctx: ToolContext) ->
     if reused:
         obs += "（幂等：本次为重复提交，已返回首次结果，未重复执行）"
     return {"ok": True, "observation": obs, "data": result.get("data")}
+
+
+# ---------------------------------------------------------------------------
+# 可观测包装：工具调用是 Langfuse 里最需要复盘的一层
+#   tool.<name>           决策期（读类执行 / 写类出确认卡）
+#   tool.confirm_execute  确认期（用户点确认后真正落库）
+# 包装层不改变任何业务语义，只记录入参摘要、出口状态与耗时。
+# ---------------------------------------------------------------------------
+
+async def run_tool(tool_name: str, args: dict, ctx: ToolContext) -> ToolResult:
+    from app.core.observability import span
+
+    with span(
+        f"tool.{tool_name}",
+        as_type="tool",
+        input={"args": args},
+        metadata={"session_id": getattr(ctx, "session_id", None)},
+    ) as sp:
+        result = await _run_tool_impl(tool_name, args, ctx)
+        sp.update(output={
+            "ok": bool(getattr(result, "ok", False)),
+            "need_bind": bool(getattr(result, "need_bind", False)),
+            "needs_confirm": bool(getattr(result, "needs_confirm", False)),
+            "observation": str(getattr(result, "observation", "") or "")[:300],
+        })
+        return result
+
+
+async def execute_confirmed(confirm_id: str, approve: bool, ctx: ToolContext) -> dict:
+    from app.core.observability import span
+
+    with span(
+        "tool.confirm_execute",
+        as_type="tool",
+        input={"confirm_id": (confirm_id or "")[:8] + "…", "approve": bool(approve)},
+        metadata={"session_id": getattr(ctx, "session_id", None)},
+    ) as sp:
+        out = await _execute_confirmed_impl(confirm_id, approve, ctx)
+        sp.update(output={
+            "ok": bool(out.get("ok")),
+            "handoff": bool(out.get("handoff")),
+            "observation": str(out.get("observation") or "")[:300],
+        })
+        return out

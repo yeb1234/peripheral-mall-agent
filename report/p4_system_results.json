@@ -1,0 +1,115 @@
+{
+  "meta": {
+    "started_at": "2026-11-30T21:49:26+08:00",
+    "finished_at": "2026-11-30T21:49:27+08:00",
+    "base": "http://127.0.0.1:8000",
+    "suite": "system",
+    "python": "3.11.9"
+  },
+  "setup": {
+    "cleaned": {
+      "tasks": 0,
+      "events": 0,
+      "profiles": 0,
+      "oos_products": 0
+    },
+    "buyers": [
+      "eval_paid",
+      "eval_addr",
+      "eval_pending",
+      "eval_pending2",
+      "eval_shipped",
+      "eval_delivered",
+      "eval_recent",
+      "eval_recent2",
+      "eval_tool",
+      "eval_guest"
+    ],
+    "orders": {
+      "P4EVP101PAID": "paid",
+      "P4EVP102ADDR": "paid",
+      "P4EVP103PEND": "pending_payment",
+      "P4EVP104WAIT": "pending_payment",
+      "P4EVP105SHIP": "shipped",
+      "P4EVP106DELV": "delivered",
+      "P4EVP107RETN": "delivered",
+      "P4EVP108EXCH": "delivered",
+      "P4EVP109TOOL": "pending_payment"
+    },
+    "oos_sku": "EVAL-OOS"
+  },
+  "suites": {
+    "system": {
+      "suite": "system",
+      "cases": [
+        {
+          "id": "SYS-01",
+          "suite": "system",
+          "dimension": "系统质量",
+          "checks": [
+            {
+              "name": "health.status",
+              "status": "PASS",
+              "ok": true,
+              "detail": "{\"status\": \"ok\", \"llm\": \"openai\", \"llm_provider\": \"external\", \"cache\": \"redis\", \"rag_reranker\": true, \"websearch\": true, \"nlu_mode\": \"auto\", \"observability\": {\"enabled\": true, \"host\": \"http://127.0.0.1:1275\", \"environment\": \"p4gear\", \"reason\": \"\"}}"
+            },
+            {
+              "name": "health.observability",
+              "status": "PASS",
+              "ok": true,
+              "detail": "{\"enabled\": true, \"host\": \"http://127.0.0.1:1275\", \"environment\": \"p4gear\", \"reason\": \"\"}"
+            },
+            {
+              "name": "health.llm",
+              "status": "PASS",
+              "ok": true,
+              "detail": "provider=external"
+            },
+            {
+              "name": "health.cache",
+              "status": "PASS",
+              "ok": true,
+              "detail": "cache=redis"
+            },
+            {
+              "name": "nlu.config",
+              "status": "PASS",
+              "ok": true,
+              "detail": "{\"ok\":true,\"mode\":\"auto\",\"max_sub_intents\":3,\"provider\":\"external\",\"modes\":{\"auto\":\"直白业务句走规则短路，只有指代/多意图/模糊表述才调 LLM\",\"always\":\"每轮都由 LLM 做改写与意图识别（演示用，成本更高）\",\"off\":\"纯规则，断网/额度耗尽也能跑完整条 Agent 链路\"}}"
+            }
+          ],
+          "status": "PASS"
+        }
+      ],
+      "counts": {
+        "PASS": 1,
+        "FAIL": 0,
+        "SKIP": 0,
+        "DEGRADED": 0
+      },
+      "total": 1,
+      "pass_rate": 100.0,
+      "extra": {}
+    }
+  },
+  "summary": {
+    "counts": {
+      "PASS": 1,
+      "FAIL": 0,
+      "SKIP": 0,
+      "DEGRADED": 0
+    },
+    "total": 1,
+    "pass_rate": 100.0
+  },
+  "cleanup": {
+    "tickets": 0,
+    "bindings": 0,
+    "items": 9,
+    "orders": 9,
+    "tasks": 0,
+    "events": 0,
+    "profiles": 0,
+    "oos_products": 1
+  }
+}

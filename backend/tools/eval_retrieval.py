@@ -1,5 +1,5 @@
 """
-检索链路评估：硅基流动双 BGE 模型 + discovery-api DeepSeek LLM 的实测报告生成器。
+检索链路评估：硅基流动双 BGE 模型 + DeepSeek 官方 Flash LLM 的实测报告生成器。
 
 产出：
   docs/eval_results.json        原始逐条结果（可复核）
@@ -346,7 +346,7 @@ def render_report(data: dict) -> str:
         "# P4 项目 · 检索与对话链路评估测试报告", "",
         f"> 生成时间：{gen}　|　评测脚本：`backend/tools/eval_retrieval.py`　|　原始数据：`docs/eval_results.json`　|　**评测版本 v2**", "",
         "## 一句话结论", "",
-        f"**硅基流动两个 BGE 模型 + discovery-api DeepSeek 全部接入并跑通。"
+        f"**硅基流动两个 BGE 模型 + DeepSeek 官方 Flash 全部接入并跑通。"
         f"语义型问题 Hit@3：纯关键词 {_pct(kw['semantic_hit3'])} → v1 等权混合 "
         f"{_pct(v1['semantic_hit3'])} → v2 置信度加权混合 {_pct(v2['semantic_hit3'])}，"
         f"字面型始终保持 {_pct(v2['literal_hit3'])}。"
@@ -359,7 +359,7 @@ def render_report(data: dict) -> str:
         "| 一阶段·关键词召回 | 本地 2-gram + 领域词 + SKU 加权 | 本地 CPU | 精确型号、参数词、专业术语 | 常驻，零成本零网络 |",
         "| 融合 | **置信度自适应加权 RRF** | 本地 | 按关键词召回自身置信度定权，低置信时噪声路不投票 | — |",
         "| 二阶段·精排 | `BAAI/bge-reranker-v2-m3` | 硅基流动 `/v1/rerank` | 对候选全文与 query 做语义相关性打分，取 Top-K | 保持召回顺序 |",
-        "| 对话生成 | `deepseek-v4.1-flash-1017` | discovery-api 网关（OpenAI 协议） | NLU / 工具选择 / 话术生成 | 错误码 + 兜底话术 + 转人工 |", "",
+        "| 对话生成 | `deepseek-flash` | DeepSeek 官方（`api.deepseek.com`，OpenAI 协议） | NLU / 工具选择 / 话术生成 | 错误码 + 兜底话术 + 转人工 |", "",
         f"实测状态：rerank 模型 `{emb.get('rerank_model','—')}`，嵌入模型 `{emb.get('embed_model','—')}`，"
         f"向量维度 `{emb.get('embed_dim','—')}`，文档向量缓存 `{emb.get('embed_cached_docs','—')}` 条；"
         f"商品知识库 `{emb.get('catalog_size','—')}` 个 SKU 文档。", "",
@@ -448,7 +448,7 @@ def render_report(data: dict) -> str:
         f"| 双模型统计 | 调用/成功/降级/缓存/延迟可观测 | rerank={h.get('rerank_stats')}；embed={h.get('embed_stats')} |", "",
         "> 统计口径：评测检索跑在**评测进程**，上表调用计数读的是**后端进程**的 `/api/rag/status`，"
         "两者各自维护向量缓存，数字不相等是正常的；这里只用来验证「指标可观测、降级计数正常」。", "",
-        "## 5. 端到端对话（discovery-api DeepSeek）", "",
+        "## 5. 端到端对话（DeepSeek 官方 Flash）", "",
         f"LLM：`{llm['model']}` @ `{llm['base_url']}`（active=`{llm['active']}`，"
         f"OpenAI 协议兼容）。", "",
         "| 用户说 | HTTP | 端到端耗时 | 回复字数 | 错误码 | 回复开头 |",
@@ -476,7 +476,7 @@ def render_report(data: dict) -> str:
         "## 7. 面试 30 秒陈述（可直接背）", "",
         "> 「检索上是**双阶段、双模型**：一阶段本地关键词召回保精确型号，加硅基流动 `bge-m3` "
         "向量召回补口语语义，RRF 按排名融合避免量纲问题；二阶段 `bge-reranker-v2-m3` 精排取 Top-K "
-        "注入 Agent，对话模型走 discovery-api 的 DeepSeek。**检索增强不等于检索依赖**：两个模型任一超时、"
+        "注入 Agent，对话模型走 DeepSeek 官方 Flash 非思考模式。**检索增强不等于检索依赖**：两个模型任一超时、"
         "429、没 key，都带错误码降级回关键词召回，客服不会断。我做了 "
         f"{len(data['product']['cases'])+len(data['manual']['cases'])} 道题的评测集，"
         f"第一版发现等权 RRF 在口语题上只有 {_pct(v1['semantic_hit3'])}、反而输给纯向量，"
@@ -517,8 +517,8 @@ def render_report(data: dict) -> str:
         "python -m tools.eval_retrieval     # 生成 docs/eval_results.json 与本报告",
         "```", "",
         "依赖：`SILICONFLOW_API_KEY` / `SILICONFLOW_BASE_URL`、"
-        "`OPENAI_BASE_URL=https://discovery-api.intern-ai.org.cn/v1`、"
-        "`OPENAI_MODEL=deepseek-v4.1-flash-1017`（`backend/.env`）。", "",
+        "`OPENAI_BASE_URL=https://api.deepseek.com`、"
+        "`OPENAI_MODEL=deepseek-flash`（`backend/.env`）。", "",
     ]
     return "\n".join(lines)
 

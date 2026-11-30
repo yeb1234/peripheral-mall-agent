@@ -10,6 +10,7 @@ import logging
 import httpx
 
 from app.config import settings
+from app.core import observability as obs
 
 log = logging.getLogger(__name__)
 
@@ -22,7 +23,7 @@ async def health() -> dict:
     if not settings.P6_COPY_ENABLED:
         return {"ok": False, "reason": "disabled"}
     try:
-        async with httpx.AsyncClient(timeout=3.0) as client:
+        async with httpx.AsyncClient(timeout=3.0, headers=obs.outbound_headers()) as client:
             r = await client.get(f"{base_url()}/health")
         return {"ok": r.status_code == 200, "status_code": r.status_code}
     except Exception as e:
@@ -35,7 +36,10 @@ async def generate_copy(sku: str, channel: str = "detail", tone: str = "专业")
         return {"ok": False, "degraded": True, "reason": "p6_copy_disabled"}
     payload = {"sku": sku.upper(), "channel": channel, "tone": tone}
     try:
-        async with httpx.AsyncClient(timeout=settings.P6_TIMEOUT) as client:
+        # 带上 W3C traceparent / X-Trace-Id：P6 若启用 OTel，这次调用会挂在同一棵 trace 上
+        async with httpx.AsyncClient(
+            timeout=settings.P6_TIMEOUT, headers=obs.outbound_headers(),
+        ) as client:
             r = await client.post(f"{base_url()}/api/copy/generate", json=payload)
         if r.status_code != 200:
             return {"ok": False, "degraded": True,

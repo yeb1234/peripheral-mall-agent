@@ -102,7 +102,7 @@ async def main() -> None:
         "generated_at": datetime.now().isoformat(timespec="seconds"),
         "passed": passed, "total": len(checks), "checks": checks,
     }
-    out_path = ROOT / "docs" / "reports" / "source_test_report.json"
+    out_path = ROOT / "report" / "source_test_report.json"
     out_path.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
     print(f"\n{passed}/{len(checks)} passed -> {out_path}")
     if passed != len(checks):

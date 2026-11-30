@@ -15,6 +15,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 
 from app.config import settings
+from app.core import observability as obs
 from app.core.errors import AppError, ErrorCode
 from app.core.llm_registry import get_registry
 from app.core.rerank_client import get_reranker
@@ -153,6 +154,7 @@ async def health():
         "rag_reranker": get_reranker().available,   # SiliconFlow 重排是否可用（失败自动降级）
         "websearch": get_websearch().available,      # 百炼联网搜索是否可用（失败自动降级）
         "nlu_mode": settings.NLU_MODE,               # 第一层语义理解：auto | always | off
+        "observability": obs.status(),               # Langfuse：是否接上、host、environment
     }
 
 

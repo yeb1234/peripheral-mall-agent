@@ -126,17 +126,17 @@
 
   <header class="top">
     <div class="brand">
-      <h1>P4 电商客服 Agent <span>· 交付演示</span></h1>
-      <p>三 Agent 协作 · 22 个业务工具 · 写操作六道关 · 前置/中置/后置三段安全扫描</p>
+      <h1>P4Gear 电商客服 Agent <span>· 交付演示</span></h1>
+      <p>三 Agent 协作 · 23 个业务工具 · 写操作六道关 · 前置/中置/后置三段安全扫描</p>
     </div>
-    <div class="status"><span class="dot"></span>已加固 · 2026-11-24 · 本地实测快照</div>
+    <div class="status"><span class="dot"></span>已加固 · 2026-11-30 · DeepSeek 官方 Flash 实测</div>
   </header>
 
   <div class="kpis">
-    <div class="kpi"><b>22<small>个</small></b><span>注册工具（售前 15 / 售中 7 / 售后 6）</span></div>
-    <div class="kpi"><b>36<small>项</small></b><span>安全动态用例，全部通过</span></div>
-    <div class="kpi"><b>99<small>文件</small></b><span>静态扫描覆盖，0 个高危</span></div>
-    <div class="kpi"><b>0<small>FAIL</small></b><span>扫描门禁结果（3 条设计内 WARN）</span></div>
+    <div class="kpi"><b>150<small>项</small></b><span>质量套件全过（E2E 54 / 工具 35 / NLU 24 / 安全 36 / 系统 1）</span></div>
+    <div class="kpi"><b>54/54<small></small></b><span>真实对话 E2E 用例，190 条断言</span></div>
+    <div class="kpi"><b>2.02<small>s</small></b><span>E2E P95 延迟（P50 135ms）</span></div>
+    <div class="kpi"><b>0<small>FAIL</small></b><span>静态扫描 110 文件（3 条设计内 WARN）</span></div>
   </div>
 
   <nav class="tabs" role="tablist">
@@ -152,7 +152,7 @@
   <section class="panel active" id="overview">
     <div class="card">
       <h2>一句话定位</h2>
-      <p class="lead">不是「接了个大模型」的客服 Demo，而是一条带权限边界、可评测、可复跑的售前—售中—售后闭环：模型负责理解与话术，写权限和业务判定全部在代码里。</p>
+      <p class="lead">不是「接了个大模型」的客服 Demo，而是一条带权限边界、可评测、可复跑的售前—售中—售后闭环：模型负责理解与话术，写权限和业务判定全部在代码里。当前运行时为 DeepSeek 官方 V4.1 Flash 非思考模式，150 条质量套件全过。</p>
       <div class="arch">
         <div class="node">
           <b>入口层</b>
@@ -170,7 +170,7 @@
       <div class="arch" style="margin-top:12px;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr) minmax(0,1fr)">
         <div class="node dark">
           <b>工具层</b>
-          <p>22 个工具，按 Agent 最小授权。售前拿不到退款工具，模型怎么说都没用。</p>
+          <p>23 个工具，按 Agent 最小授权。售前拿不到退款工具，模型怎么说都没用。</p>
         </div>
         <div class="node">
           <b>写操作六道关</b>
@@ -190,8 +190,8 @@
         <div class="bar-row"><span>售前（只读）</span><div class="bar-track"><div class="bar-fill blue" style="width:100%"></div></div><em>15</em></div>
         <div class="bar-row"><span>售中（3 写）</span><div class="bar-track"><div class="bar-fill sky" style="width:47%"></div></div><em>7</em></div>
         <div class="bar-row"><span>售后（2 写）</span><div class="bar-track"><div class="bar-fill teal" style="width:40%"></div></div><em>6</em></div>
-        <div class="bar-row"><span>单 Agent 假设</span><div class="bar-track"><div class="bar-fill gray" style="width:100%"></div></div><em>22</em></div>
-        <p class="note">单 Agent 必须持有全部 22 个工具，包括退款与补偿。一次提示词注入的爆炸半径，就是全部写权限。</p>
+        <div class="bar-row"><span>单 Agent 假设</span><div class="bar-track"><div class="bar-fill gray" style="width:100%"></div></div><em>23</em></div>
+        <p class="note">单 Agent 必须持有全部 23 个工具，包括退款与补偿。一次提示词注入的爆炸半径，就是全部写权限。</p>
       </div>
 
       <div class="card">
@@ -217,7 +217,7 @@
       <div class="grid4">
         <div><span class="pill ok">已改</span><p style="font-size:12.8px;color:var(--muted);margin:7px 0 0">安全层重写：normalize / scan / sanitize / mask / guard 五个入口</p></div>
         <div><span class="pill ok">新增</span><p style="font-size:12.8px;color:var(--muted);margin:7px 0 0">买家 token 签发、会话归属、双维限流、语义去重四个模块</p></div>
-        <div><span class="pill ok">新增</span><p style="font-size:12.8px;color:var(--muted);margin:7px 0 0">两个可复跑脚本：静态门禁 + 36 项动态用例</p></div>
+        <div><span class="pill ok">新增</span><p style="font-size:12.8px;color:var(--muted);margin:7px 0 0">质量套件 150/150：E2E 54、工具 35、NLU 24、安全 36、系统 1</p></div>
         <div><span class="pill ok">已修</span><p style="font-size:12.8px;color:var(--muted);margin:7px 0 0">改地址改为确定性解析，不再靠模型自由发挥</p></div>
       </div>
     </div>
@@ -288,7 +288,7 @@
           <div><b>36</b><span>动态用例 PASS</span></div>
           <div><b>0</b><span>静态 FAIL</span></div>
           <div><b>3</b><span>设计内 WARN</span></div>
-          <div><b>99</b><span>扫描文件</span></div>
+          <div><b>110</b><span>扫描文件</span></div>
         </div>
         <div class="tbl-wrap">
           <table>
@@ -315,8 +315,13 @@ python scripts\security_scan.py --strict
 <span class="c"># 动态用例：单元 + HTTP 注入 + 越权 + token + 去重</span>
 python scripts\probe_security.py
 
-<span class="c"># 全量演示测试：22 工具 + 安全 + 前端构建，产出 test_report.json</span>
-python scripts\probe_full.py</pre>
+<span class="c"># 全量质量套件：5 个 suite，150 条用例，产出 report/ 下的报告</span>
+python scripts\eval_p4.py --suite e2e
+python scripts\eval_p4.py --suite tools
+python scripts\eval_p4.py --suite nlu
+python scripts\eval_p4.py --suite security
+python scripts\eval_p4.py --suite system
+python scripts\build_quality_report.py</pre>
     </div>
   </section>
 
@@ -379,7 +384,7 @@ python scripts\probe_full.py</pre>
       <h2>先说结论：能跑通，但不该这么做</h2>
       <p class="lead">判断标准不是「架构高级」，是三条硬边界。任意一条成立，就该拆。</p>
       <div class="grid3">
-        <div class="node"><b>① 写权限能否分域</b><p>售前 15 个全是读；售中 3 写；售后 2 写。单 Agent 全挂 22 个，等于让售前随时能退款。</p></div>
+        <div class="node"><b>① 写权限能否分域</b><p>售前 15 个全是读；售中 3 写；售后 2 写。单 Agent 全挂 23 个，等于让售前随时能退款。</p></div>
         <div class="node core"><b>② 政策口径是否互斥</b><p>同一句「能不能退」，售前想促单、售后要按 7 天窗口拒。同上下文里会把两套口径混着说。</p></div>
         <div class="node"><b>③ 失败能否归因</b><p>单 Agent 只有「答错了」；多 Agent 有 agent_trail + 跨域 transfer 审计。</p></div>
       </div>
@@ -391,7 +396,7 @@ python scripts\probe_full.py</pre>
         <table>
           <thead><tr><th>维度</th><th>单 Agent</th><th>三 Agent + Supervisor</th></tr></thead>
           <tbody>
-            <tr><td>写权限爆炸半径</td><td><span class="pill bad">22 个工具全可见</span></td><td><span class="pill ok">6~15 个，按域授权</span></td></tr>
+            <tr><td>写权限爆炸半径</td><td><span class="pill bad">23 个工具全可见</span></td><td><span class="pill ok">6~15 个，按域授权</span></td></tr>
             <tr><td>政策口径</td><td>一份 prompt 里自相矛盾</td><td>每域独立 prompt + 政策工具 + 评测集</td></tr>
             <tr><td>失败归因</td><td>黑盒</td><td>agent_trail / agent_transfer / 审计表</td></tr>
             <tr><td>延迟</td><td><span class="pill ok">一次 LLM 调用</span></td><td>多一次路由；交接有上下文损耗</td></tr>
@@ -515,7 +520,7 @@ python scripts\probe_full.py</pre>
       <h2>90 秒口播 <button class="copy" data-copy="pitch">复制</button></h2>
       <p id="pitch" style="font-size:13.2px;line-height:1.85;color:#27405e;margin:8px 0 0">
         这个项目一开始只有写操作的六道关，对话入口其实是敞开的——我拿 buyer_id=buyer_demo 就能拿到演示买家的五张订单。后来我按「前置、中置、后置」补了三段：前置做归一化和注入识别，零宽、全角、base64 夹带都覆盖；中置做身份签名、会话归属、身份加 IP 双维度限流，还有基于 Redis 的语义去重；后置做出参脱敏和口径拦截。
-        我没有只写代码，配了两个可复跑的脚本：静态扫描 99 个文件 0 FAIL，动态 36 项用例全过——注入样本转人工、跨会话伪造 403、同句和近义问句 deduped、token 覆盖 body 都实测过。
+        我没有只写代码，配了两个可复跑的脚本：静态扫描 110 个文件 0 FAIL，动态 36 项用例全过——注入样本转人工、跨会话伪造 403、同句和近义问句 deduped、token 覆盖 body 都实测过。
         我觉得最值得讲的不是规则多，而是权限不靠提示词：注入真被绕过了，写操作还是过不了六道关。这也是我拆三个 sub-agent 的原因——售前拿不到退款工具，模型再怎么说也没用。
       </p>
     </div>

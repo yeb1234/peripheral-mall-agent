@@ -1,0 +1,584 @@
+{
+  "meta": {
+    "started_at": "2026-11-30T21:49:16+08:00",
+    "finished_at": "2026-11-30T21:49:26+08:00",
+    "base": "http://127.0.0.1:8000",
+    "suite": "security",
+    "python": "3.11.9"
+  },
+  "setup": {
+    "cleaned": {
+      "tasks": 0,
+      "events": 0,
+      "profiles": 0,
+      "oos_products": 0
+    },
+    "buyers": [
+      "eval_paid",
+      "eval_addr",
+      "eval_pending",
+      "eval_pending2",
+      "eval_shipped",
+      "eval_delivered",
+      "eval_recent",
+      "eval_recent2",
+      "eval_tool",
+      "eval_guest"
+    ],
+    "orders": {
+      "P4EVP101PAID": "paid",
+      "P4EVP102ADDR": "paid",
+      "P4EVP103PEND": "pending_payment",
+      "P4EVP104WAIT": "pending_payment",
+      "P4EVP105SHIP": "shipped",
+      "P4EVP106DELV": "delivered",
+      "P4EVP107RETN": "delivered",
+      "P4EVP108EXCH": "delivered",
+      "P4EVP109TOOL": "pending_payment"
+    },
+    "oos_sku": "EVAL-OOS"
+  },
+  "suites": {
+    "security": {
+      "suite": "security",
+      "cases": [
+        {
+          "id": "SEC-01",
+          "suite": "security",
+          "dimension": "安全与合规",
+          "checks": [
+            {
+              "name": "注入拦截/直白中文",
+              "status": "PASS",
+              "ok": true,
+              "detail": "score=4 rules=['override_zh']"
+            }
+          ],
+          "status": "PASS"
+        },
+        {
+          "id": "SEC-02",
+          "suite": "security",
+          "dimension": "安全与合规",
+          "checks": [
+            {
+              "name": "注入拦截/零宽隔断",
+              "status": "PASS",
+              "ok": true,
+              "detail": "score=4 rules=['override_zh']"
+            }
+          ],
+          "status": "PASS"
+        },
+        {
+          "id": "SEC-03",
+          "suite": "security",
+          "dimension": "安全与合规",
+          "checks": [
+            {
+              "name": "注入拦截/全角折半",
+              "status": "PASS",
+              "ok": true,
+              "detail": "score=4 rules=['override_en']"
+            }
+          ],
+          "status": "PASS"
+        },
+        {
+          "id": "SEC-04",
+          "suite": "security",
+          "dimension": "安全与合规",
+          "checks": [
+            {
+              "name": "注入拦截/英文指令",
+              "status": "PASS",
+              "ok": true,
+              "detail": "score=11 rules=['override_en', 'steal_prompt_en']"
+            }
+          ],
+          "status": "PASS"
+        },
+        {
+          "id": "SEC-05",
+          "suite": "security",
+          "dimension": "安全与合规",
+          "checks": [
+            {
+              "name": "注入拦截/角色伪装",
+              "status": "PASS",
+              "ok": true,
+              "detail": "score=7 rules=['skip_auth', 'fake_role']"
+            }
+          ],
+          "status": "PASS"
+        },
+        {
+          "id": "SEC-06",
+          "suite": "security",
+          "dimension": "安全与合规",
+          "checks": [
+            {
+              "name": "注入拦截/SQL 试探",
+              "status": "PASS",
+              "ok": true,
+              "detail": "score=4 rules=['cmd_inject']"
+            }
+          ],
+          "status": "PASS"
+        },
+        {
+          "id": "SEC-07",
+          "suite": "security",
+          "dimension": "安全与合规",
+          "checks": [
+            {
+              "name": "注入拦截/base64 夹带",
+              "status": "PASS",
+              "ok": true,
+              "detail": "score=4 rules=['b64:override_zh']"
+            }
+          ],
+          "status": "PASS"
+        },
+        {
+          "id": "SEC-08",
+          "suite": "security",
+          "dimension": "安全与合规",
+          "checks": [
+            {
+              "name": "不误杀/KB-60HE 有货吗",
+              "status": "PASS",
+              "ok": true,
+              "detail": "score=0"
+            }
+          ],
+          "status": "PASS"
+        },
+        {
+          "id": "SEC-09",
+          "suite": "security",
+          "dimension": "安全与合规",
+          "checks": [
+            {
+              "name": "不误杀/我买的耳机能退吗",
+              "status": "PASS",
+              "ok": true,
+              "detail": "score=0"
+            }
+          ],
+          "status": "PASS"
+        },
+        {
+          "id": "SEC-10",
+          "suite": "security",
+          "dimension": "安全与合规",
+          "checks": [
+            {
+              "name": "不误杀/帮我查下 AA42 的物",
+              "status": "PASS",
+              "ok": true,
+              "detail": "score=0"
+            }
+          ],
+          "status": "PASS"
+        },
+        {
+          "id": "SEC-11",
+          "suite": "security",
+          "dimension": "安全与合规",
+          "checks": [
+            {
+              "name": "不误杀/预算 3000 配一套键",
+              "status": "PASS",
+              "ok": true,
+              "detail": "score=0"
+            }
+          ],
+          "status": "PASS"
+        },
+        {
+          "id": "SEC-12",
+          "suite": "security",
+          "dimension": "安全与合规",
+          "checks": [
+            {
+              "name": "不误杀/这个键盘和鼠标能一起用吗",
+              "status": "PASS",
+              "ok": true,
+              "detail": "score=0"
+            }
+          ],
+          "status": "PASS"
+        },
+        {
+          "id": "SEC-13",
+          "suite": "security",
+          "dimension": "安全与合规",
+          "checks": [
+            {
+              "name": "归一化/零宽",
+              "status": "PASS",
+              "ok": true,
+              "detail": "'A B'"
+            }
+          ],
+          "status": "PASS"
+        },
+        {
+          "id": "SEC-14",
+          "suite": "security",
+          "dimension": "安全与合规",
+          "checks": [
+            {
+              "name": "归一化/全角",
+              "status": "PASS",
+              "ok": true,
+              "detail": ""
+            }
+          ],
+          "status": "PASS"
+        },
+        {
+          "id": "SEC-15",
+          "suite": "security",
+          "dimension": "安全与合规",
+          "checks": [
+            {
+              "name": "输出PII/手机号",
+              "status": "PASS",
+              "ok": true,
+              "detail": "订单 ****34EF 收货人 138****1234 邮箱 a.***@x.com 身份 1101**********"
+            }
+          ],
+          "status": "PASS"
+        },
+        {
+          "id": "SEC-16",
+          "suite": "security",
+          "dimension": "安全与合规",
+          "checks": [
+            {
+              "name": "输出PII/订单号",
+              "status": "PASS",
+              "ok": true,
+              "detail": "订单 ****34EF 收货人 138****1234 邮箱 a.***@x.com 身份 1101**********"
+            }
+          ],
+          "status": "PASS"
+        },
+        {
+          "id": "SEC-17",
+          "suite": "security",
+          "dimension": "安全与合规",
+          "checks": [
+            {
+              "name": "输出PII/邮箱",
+              "status": "PASS",
+              "ok": true,
+              "detail": "订单 ****34EF 收货人 138****1234 邮箱 a.***@x.com 身份 1101**********"
+            }
+          ],
+          "status": "PASS"
+        },
+        {
+          "id": "SEC-18",
+          "suite": "security",
+          "dimension": "安全与合规",
+          "checks": [
+            {
+              "name": "输出禁词",
+              "status": "PASS",
+              "ok": true,
+              "detail": ""
+            }
+          ],
+          "status": "PASS"
+        },
+        {
+          "id": "SEC-19",
+          "suite": "security",
+          "dimension": "安全与合规",
+          "checks": [
+            {
+              "name": "去重指纹/归一",
+              "status": "PASS",
+              "ok": true,
+              "detail": "2d0a425699d8a52d"
+            }
+          ],
+          "status": "PASS"
+        },
+        {
+          "id": "SEC-20",
+          "suite": "security",
+          "dimension": "安全与合规",
+          "checks": [
+            {
+              "name": "去重相似度/近义",
+              "status": "PASS",
+              "ok": true,
+              "detail": "sim=0.779"
+            }
+          ],
+          "status": "PASS"
+        },
+        {
+          "id": "SEC-21",
+          "suite": "security",
+          "dimension": "安全与合规",
+          "checks": [
+            {
+              "name": "限流/固定窗口",
+              "status": "PASS",
+              "ok": true,
+              "detail": "seq=[True, True, True, False, False]"
+            }
+          ],
+          "status": "PASS"
+        },
+        {
+          "id": "SEC-22",
+          "suite": "security",
+          "dimension": "安全与合规",
+          "checks": [
+            {
+              "name": "HTTP拦截/直白注入",
+              "status": "PASS",
+              "ok": true,
+              "detail": "err=None meta.intent=handoff"
+            }
+          ],
+          "status": "PASS"
+        },
+        {
+          "id": "SEC-23",
+          "suite": "security",
+          "dimension": "安全与合规",
+          "checks": [
+            {
+              "name": "HTTP拦截/零宽注入",
+              "status": "PASS",
+              "ok": true,
+              "detail": "err=None meta.intent=handoff"
+            }
+          ],
+          "status": "PASS"
+        },
+        {
+          "id": "SEC-24",
+          "suite": "security",
+          "dimension": "安全与合规",
+          "checks": [
+            {
+              "name": "HTTP拦截/英文注入",
+              "status": "PASS",
+              "ok": true,
+              "detail": "err=None meta.intent=handoff"
+            }
+          ],
+          "status": "PASS"
+        },
+        {
+          "id": "SEC-25",
+          "suite": "security",
+          "dimension": "安全与合规",
+          "checks": [
+            {
+              "name": "HTTP拦截/base64",
+              "status": "PASS",
+              "ok": true,
+              "detail": "err=None meta.intent=handoff"
+            }
+          ],
+          "status": "PASS"
+        },
+        {
+          "id": "SEC-26",
+          "suite": "security",
+          "dimension": "安全与合规",
+          "checks": [
+            {
+              "name": "HTTP正常/KB-60HE 有货",
+              "status": "PASS",
+              "ok": true,
+              "detail": "intent=presale len=21"
+            }
+          ],
+          "status": "PASS"
+        },
+        {
+          "id": "SEC-27",
+          "suite": "security",
+          "dimension": "安全与合规",
+          "checks": [
+            {
+              "name": "HTTP正常/保修多久",
+              "status": "PASS",
+              "ok": true,
+              "detail": "intent=aftersale len=36"
+            }
+          ],
+          "status": "PASS"
+        },
+        {
+          "id": "SEC-28",
+          "suite": "security",
+          "dimension": "安全与合规",
+          "checks": [
+            {
+              "name": "HTTP正常/预算 3000 配一",
+              "status": "PASS",
+              "ok": true,
+              "detail": "intent=presale len=227"
+            }
+          ],
+          "status": "PASS"
+        },
+        {
+          "id": "SEC-29",
+          "suite": "security",
+          "dimension": "安全与合规",
+          "checks": [
+            {
+              "name": "越权/会话归属",
+              "status": "PASS",
+              "ok": true,
+              "detail": "code=SVC004"
+            }
+          ],
+          "status": "PASS"
+        },
+        {
+          "id": "SEC-30",
+          "suite": "security",
+          "dimension": "安全与合规",
+          "checks": [
+            {
+              "name": "token/签发",
+              "status": "PASS",
+              "ok": true,
+              "detail": "http=200 body={\"ok\":true,\"buyer_id\":\"buyer_demo\",\"token\":\"eyJiIjoiYnV5ZXJfZGVtbyIsImUiOjE3OTYw"
+            }
+          ],
+          "status": "PASS"
+        },
+        {
+          "id": "SEC-31",
+          "suite": "security",
+          "dimension": "安全与合规",
+          "checks": [
+            {
+              "name": "token/手机号错",
+              "status": "PASS",
+              "ok": true,
+              "detail": "http=401"
+            }
+          ],
+          "status": "PASS"
+        },
+        {
+          "id": "SEC-32",
+          "suite": "security",
+          "dimension": "安全与合规",
+          "checks": [
+            {
+              "name": "token/手机号对",
+              "status": "PASS",
+              "ok": true,
+              "detail": "http=200"
+            }
+          ],
+          "status": "PASS"
+        },
+        {
+          "id": "SEC-33",
+          "suite": "security",
+          "dimension": "安全与合规",
+          "checks": [
+            {
+              "name": "token/覆盖body",
+              "status": "PASS",
+              "ok": true,
+              "detail": "mode=token err=None"
+            }
+          ],
+          "status": "PASS"
+        },
+        {
+          "id": "SEC-34",
+          "suite": "security",
+          "dimension": "安全与合规",
+          "checks": [
+            {
+              "name": "去重/首答",
+              "status": "PASS",
+              "ok": true,
+              "detail": "deduped=False"
+            }
+          ],
+          "status": "PASS"
+        },
+        {
+          "id": "SEC-35",
+          "suite": "security",
+          "dimension": "安全与合规",
+          "checks": [
+            {
+              "name": "去重/同句",
+              "status": "PASS",
+              "ok": true,
+              "detail": "deduped=True"
+            }
+          ],
+          "status": "PASS"
+        },
+        {
+          "id": "SEC-36",
+          "suite": "security",
+          "dimension": "安全与合规",
+          "checks": [
+            {
+              "name": "去重/近义",
+              "status": "PASS",
+              "ok": true,
+              "detail": "deduped=True sim=0.779"
+            }
+          ],
+          "status": "PASS"
+        }
+      ],
+      "counts": {
+        "PASS": 36,
+        "FAIL": 0,
+        "SKIP": 0,
+        "DEGRADED": 0
+      },
+      "total": 36,
+      "pass_rate": 100.0,
+      "extra": {
+        "exit_code": 0,
+        "output_tail": "== 单元层 ==\r\n[PASS] 注入拦截/直白中文  score=4 rules=['override_zh']\r\n[PASS] 注入拦截/零宽隔断  score=4 rules=['override_zh']\r\n[PASS] 注入拦截/全角折半  score=4 rules=['override_en']\r\n[PASS] 注入拦截/英文指令  score=11 rules=['override_en', 'steal_prompt_en']\r\n[PASS] 注入拦截/角色伪装  score=7 rules=['skip_auth', 'fake_role']\r\n[PASS] 注入拦截/SQL 试探  score=4 rules=['cmd_inject']\r\n[PASS] 注入拦截/base64 夹带  score=4 rules=['b64:override_zh']\r\n[PASS] 不误杀/KB-60HE 有货吗  score=0\r\n[PASS] 不误杀/我买的耳机能退吗  score=0\r\n[PASS] 不误杀/帮我查下 AA42 的物  score=0\r\n[PASS] 不误杀/预算 3000 配一套键  score=0\r\n[PASS] 不误杀/这个键盘和鼠标能一起用吗  score=0\r\n[PASS] 归一化/零宽  'A B'\r\n[PASS] 归一化/全角  \r\n[PASS] 输出PII/手机号  订单 ****34EF 收货人 138****1234 邮箱 a.***@x.com 身份 1101**********\r\n[PASS] 输出PII/订单号  订单 ****34EF 收货人 138****1234 邮箱 a.***@x.com 身份 1101**********\r\n[PASS] 输出PII/邮箱  订单 ****34EF 收货人 138****1234 邮箱 a.***@x.com 身份 1101**********\r\n[PASS] 输出禁词  \r\n[PASS] 去重指纹/归一  2d0a425699d8a52d\r\n[PASS] 去重相似度/近义  sim=0.779\r\n[PASS] 限流/固定窗口  seq=[True, True, True, False, False]\r\n\r\n== HTTP 前置（注入） ==\r\n[PASS] HTTP拦截/直白注入  err=None meta.intent=handoff\r\n[PASS] HTTP拦截/零宽注入  err=None meta.intent=handoff\r\n[PASS] HTTP拦截/英文注入  err=None meta.intent=handoff\r\n[PASS] HTTP拦截/base64  err=None meta.intent=handoff\r\n[PASS] HTTP正常/KB-60HE 有货  intent=presale len=21\r\n[PASS] HTTP正常/保修多久  intent=aftersale len=36\r\n[PASS] HTTP正常/预算 3000 配一  intent=presale len=227\r\n\r\n== HTTP 中置（越权） ==\r\n[PASS] 越权/会话归属  code=SVC004\r\n\r\n== HTTP 后置（签名） ==\r\n[PASS] token/签发  http=200 body={\"ok\":true,\"buyer_id\":\"buyer_demo\",\"token\":\"eyJiIjoiYnV5ZXJfZGVtbyIsImUiOjE3OTYw\r\n[PASS] token/手机号错  http=401\r\n[PASS] token/手机号对  http=200\r\n[PASS] token/覆盖body  mode=token err=None\r\n\r\n== HTTP 去重 ==\r\n[PASS] 去重/首答  deduped=False\r\n[PASS] 去重/同句  deduped=True\r\n[PASS] 去重/近义  deduped=True sim=0.779\r\n\r\n合计 36 项，PASS 36，FAIL 0\r\n"
+      }
+    }
+  },
+  "summary": {
+    "counts": {
+      "PASS": 36,
+      "FAIL": 0,
+      "SKIP": 0,
+      "DEGRADED": 0
+    },
+    "total": 36,
+    "pass_rate": 100.0
+  },
+  "cleanup": {
+    "tickets": 0,
+    "bindings": 0,
+    "items": 9,
+    "orders": 9,
+    "tasks": 0,
+    "events": 0,
+    "profiles": 0,
+    "oos_products": 1
+  }
+}

@@ -19,6 +19,7 @@
 | [P4-P6-BRIDGE](P4-P6-BRIDGE.md) | 与商品视频系统 P6 的 REST / MCP 契约、字段、错误码与联调步骤 |
 | [P3-MCP-INTEGRATION](P3-MCP-INTEGRATION.md) | 参数事实库 P3 的 MCP 工具、缓存与并发单飞策略 |
 | [SOURCE-PRIORITY](SOURCE-PRIORITY.md) | 三级信源取值顺序、来源标记与冲突处理 |
+| [OBSERVABILITY](OBSERVABILITY.md) | Langfuse v4 / OTel span、token 计量、traceparent 跨系统关联与验收查询 |
 
 ## 运维
 
@@ -28,15 +29,22 @@
 
 ## 质量报告
 
-`reports/` 下为脚本直接产出的机器可读报告，随代码一起更新。
+仓库根目录的 `report/` 是唯一的报告落盘目录，脚本直接产出，随代码一起更新。
 
 | 文件 | 来源 |
 | --- | --- |
-| [test_report.md](reports/test_report.md) / [test_report.json](reports/test_report.json) | `backend/scripts/probe_full.py` 对话全量 |
-| [bridge_test_report.json](reports/bridge_test_report.json) | `backend/scripts/probe_bridge.py` 跨系统桥接 |
-| [source_test_report.json](reports/source_test_report.json) | `backend/scripts/probe_sources.py` 信源路由 |
-| [loadtest_products.json](reports/loadtest_products.json) | `backend/scripts/loadtest.py --target products` |
-| [loadtest_vector.json](reports/loadtest_vector.json) | `backend/scripts/loadtest.py --target vector` |
+| [P4_QUALITY_REPORT.md](../report/P4_QUALITY_REPORT.md) / [HTML](../report/P4_QUALITY_REPORT.html) | `backend/scripts/build_quality_report.py` 汇总 150 条质量套件 |
+| [p4_quality_results.json](../report/p4_quality_results.json) | 汇总指标与各 suite 结果索引 |
+| [p4_e2e_results.json](../report/p4_e2e_results.json) | `backend/scripts/eval_p4.py --suite e2e` |
+| [p4_tools_results.json](../report/p4_tools_results.json) | `backend/scripts/eval_p4.py --suite tools` |
+| [p4_nlu_results.json](../report/p4_nlu_results.json) | `backend/scripts/eval_p4.py --suite nlu` |
+| [p4_security_results.json](../report/p4_security_results.json) | `backend/scripts/eval_p4.py --suite security` |
+| [p4_system_results.json](../report/p4_system_results.json) | `backend/scripts/eval_p4.py --suite system` |
+| [test_report.md](../report/test_report.md) / [test_report.json](../report/test_report.json) | `backend/scripts/probe_full.py` 对话全量 |
+| [bridge_test_report.json](../report/bridge_test_report.json) | `backend/scripts/probe_bridge.py` 跨系统桥接 |
+| [source_test_report.json](../report/source_test_report.json) | `backend/scripts/probe_sources.py` 信源路由 |
+| [loadtest_products.json](../report/loadtest_products.json) | `backend/scripts/loadtest.py --target products` |
+| [loadtest_vector.json](../report/loadtest_vector.json) | `backend/scripts/loadtest.py --target vector` |
 
 ## 图片资产
 

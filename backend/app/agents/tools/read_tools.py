@@ -74,9 +74,14 @@ async def _query_spec(db, ctx: ToolContext, args: dict, order=None) -> dict:
                 # 兼容系统这类值是列表，早先被整组跳过，导致「支持 macOS 吗」答不出结论
                 lines.append(f"▸ {gname}")
                 lines.append("  · " + " / ".join(_fmt(x) for x in gitems))
+    # 兼容性问句直接给结论，避免只丢一整页参数让用户自己找
+    flat = _flat_specs(specs)
+    compat = next((v for k, v in flat.items() if "兼容" in str(k) or "系统" in str(k)), None)
+    if isinstance(compat, (list, tuple)) and compat:
+        lines.append("兼容结论：" + "；".join(f"支持 {_fmt(x)}" for x in compat) + "。")
     return {
         "observation": "\n".join(lines),
-        "data": {"sku": prod.sku, "specs": specs, "flat": _flat_specs(specs)},
+        "data": {"sku": prod.sku, "specs": specs, "flat": flat},
     }
 
 

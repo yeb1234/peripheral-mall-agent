@@ -2,8 +2,8 @@
 全量演示测试：一次跑完「工具能力 + 安全链路 + 核心话术 + 前端构建」，产出 JSON 报告。
 
 产物：
-    docs/reports/test_report.json      机器可读，前端演示页与发布说明引用它
-    docs/reports/test_report.md        人读摘要（可直接贴 PR / 发布说明）
+    report/test_report.json      机器可读，前端演示页与发布说明引用它
+    report/test_report.md        人读摘要（可直接贴 PR / 发布说明）
 
 用法：
     python scripts/probe_full.py
@@ -22,7 +22,7 @@ from pathlib import Path
 import httpx
 
 ROOT = Path(__file__).resolve().parents[1]
-DOCS = ROOT.parent / "docs" / "reports"
+DOCS = ROOT.parent / "report"
 BASE = "http://127.0.0.1:8000"
 
 # (工具, 话术, 期望 intent, 类型, 判定方式, 测试买家)

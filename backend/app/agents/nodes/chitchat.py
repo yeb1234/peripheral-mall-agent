@@ -1,13 +1,28 @@
 """闲聊节点。"""
 from __future__ import annotations
 
+import re
+
 from app.agents.llm import get_llm
 from app.agents.prompts import CHITCHAT
 from app.agents.state import AgentState
 from app.core.errors import AppError, fallback_response
 
+# 门店经营范围硬边界：P4Gear 只卖 3C 外设，不卖手机/整机。模型在闲聊里容易
+# 把「支持手机连接」误说成「卖手机」，这里用确定性话术兜住，避免虚构商品。
+_OUT_OF_SCOPE_RE = re.compile(r"(卖|有|做|经营).{0,6}(手机|笔记本|平板|电视|冰箱|空调)")
+_PERIPHERAL_RE = re.compile(r"(键盘|鼠标|耳机|摄像头|扩展坞|手柄|外设|配件)")
+
 
 async def chitchat(state: AgentState) -> AgentState:
+    text = state.get("user_input", "") or ""
+    if _OUT_OF_SCOPE_RE.search(text) and not _PERIPHERAL_RE.search(text):
+        state["final_response"] = (
+            "我们目前只做 P4Gear 外设：键盘、鼠标、耳机、摄像头、扩展坞和手柄，"
+            "不卖手机、笔记本这类整机。如果您想找能连手机用的外设，告诉我用途，我帮您挑。"
+        )
+        return state
+
     llm = get_llm()
     # 闲聊也要带着用户记忆，但不能因此放松「不得编造事实」的硬约束
     ctx = state.get("memory_context") or ""

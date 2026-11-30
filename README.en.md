@@ -171,13 +171,13 @@ P4Gear/
 ├── p4-assets/               # product source data, images and copy
 ├── docs/
 │   ├── images/              # architecture diagram and UI screenshots
-│   ├── reports/             # machine-readable test and load reports
 │   ├── ARCHITECTURE.md
 │   ├── OPS_RUNBOOK.md
 │   ├── P4-P6-BRIDGE.md
 │   ├── P3-MCP-INTEGRATION.md
 │   ├── SOURCE-PRIORITY.md
 │   └── README.md            # docs index
+├── report/                  # machine-readable test, load and quality reports
 ├── docker-compose.yml
 └── .env.example
 ```
@@ -193,15 +193,21 @@ P4Gear/
 
 | Suite | Command | Current result |
 | --- | --- | --- |
-| Conversation end-to-end | `python backend/scripts/probe_full.py` | 22/22 |
-| Dynamic security | `python backend/scripts/probe_security.py` | 36/36 |
+| Conversation end-to-end | `python backend/scripts/eval_p4.py --suite e2e` | 54/54 |
+| Tool contracts | `python backend/scripts/eval_p4.py --suite tools` | 35/35 |
+| NLU | `python backend/scripts/eval_p4.py --suite nlu` | 24/24 |
+| Dynamic security | `python backend/scripts/eval_p4.py --suite security` | 36/36 |
+| System quality | `python backend/scripts/eval_p4.py --suite system` | 1/1 |
+| Aggregate report | `python backend/scripts/build_quality_report.py` | 150/150 |
 | Cross-system bridge | `python backend/scripts/probe_bridge.py` | 13/13 |
 | Source routing | `python backend/scripts/probe_sources.py` | 7/7 |
 | Structure self-check | `python backend/scripts/check_structure.py` | 0 ERROR / 9 WARN |
 | Static scan | `python backend/scripts/security_scan.py --strict` | 110 files, 0 FAIL / 3 WARN |
 | Frontend build | `npm run build` (frontend) | exit 0 |
 
-Performance baseline (local machine, 10 concurrent, 100 requests): product endpoint 303.8 rps, P50 29.8 ms, P95 55.8 ms, 0 errors; vector search 2.7 rps, P50 1.8 s — the bottleneck is online embedding per query, while pgvector itself answers in milliseconds. Reports are in [docs/reports](docs/reports/).
+Full quality report: [report/P4_QUALITY_REPORT.md](report/P4_QUALITY_REPORT.md) (HTML version alongside). HTML delivery demo: [p4gear-agent-demo.html](p4gear-agent-demo.html).
+
+Performance baseline (local machine, 10 concurrent, 100 requests): product endpoint 303.8 rps, P50 29.8 ms, P95 55.8 ms, 0 errors; vector search 2.7 rps, P50 1.8 s — the bottleneck is online embedding per query, while pgvector itself answers in milliseconds. Reports are in [report](report/).
 
 ```bash
 # load tests

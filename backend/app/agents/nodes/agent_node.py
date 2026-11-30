@@ -3,8 +3,10 @@ from __future__ import annotations
 
 from app.agents.llm import (
     get_llm, rule_select_address, rule_select_aftersale_action, rule_select_cancel,
-    rule_select_compare, rule_select_config, rule_select_diagnose, rule_select_driver,
-    rule_select_logistics, rule_select_manual_qa, rule_select_policy,
+    rule_select_compare, rule_select_compatibility, rule_select_compensation,
+    rule_select_config, rule_select_diagnose, rule_select_driver,
+    rule_select_logistics, rule_select_manual_qa, rule_select_order_lookup,
+    rule_select_policy, rule_select_shipping,
 )
 from app.agents.prompts import AFTERSALE, INSALE, PRESALE
 from app.agents.runtime import get_runtime
@@ -71,9 +73,21 @@ def make_agent_node(agent_name: str):
             if decision is None:
                 decision = rule_select_address(effective_text(state), tools)
             if decision is None:
+                decision = rule_select_compensation(effective_text(state), tools)
+            if decision is None:
                 decision = rule_select_aftersale_action(effective_text(state), tools)
             if decision is None:
                 decision = rule_select_diagnose(effective_text(state), tools)
+            if decision is None:
+                decision = rule_select_compatibility(
+                    effective_text(state), tools,
+                    judge_text=state.get("user_input") or "",
+                )
+            if decision is None:
+                decision = rule_select_order_lookup(
+                    effective_text(state), tools,
+                    judge_text=state.get("user_input") or "",
+                )
             if decision is None:
                 decision = rule_select_manual_qa(
                     effective_text(state), tools,
@@ -83,6 +97,8 @@ def make_agent_node(agent_name: str):
                 decision = rule_select_driver(effective_text(state), tools)
             if decision is None:
                 decision = rule_select_logistics(effective_text(state), tools)
+            if decision is None:
+                decision = rule_select_shipping(effective_text(state), tools)
             if decision is None:
                 decision = rule_select_cancel(effective_text(state), tools)
             if decision is None:

@@ -3,7 +3,7 @@
 
 - MockLLM：内置「确定性决策」，整个多 Agent 编排、工具调用、六道关都能无密钥跑通，
   是给你慢慢学的最佳起点：你能清楚看到「输入 -> 意图 -> 工具 -> 闸 -> 输出」每一步。
-- OpenAIClient：兼容任何 OpenAI 协议端点 —— 外部 LLM（DeepSeek/SenseNova）与
+- OpenAIClient：兼容任何 OpenAI 协议端点 —— 外部 LLM（DeepSeek 官方等）与
   本地 LM Studio / vLLM 都走它，区别只在 base_url / model / key。
 
 提供方由 app/core/llm_registry.py 在运行时决定，设置页切换后无需重启。
@@ -36,7 +36,7 @@ def _message_text(resp, provider_id: str | None = None) -> str:
 
     外部端点：message.content。
     LM Studio：thinking 模型（qwen3 等）可能 content 为空、正文在 reasoning_content；
-    外部 thinking 模型（deepseek-v4.1-flash-1017 等）content 为空只说明这一轮
+    外部 thinking 模型（DeepSeek V4.1 Flash 等）content 为空只说明这一轮
     只输出了思考，不能把英文思考过程当成客服答案，交给上层兜底。
     有些模型还会把 <think>...</think> 或 ```json 围栏混进 content。
     """
@@ -186,6 +186,8 @@ _RULE_INTENTS: list[tuple[str, list[str]]] = [
                 "系统", "macos", "windows", "linux", "多少钱", "价格", "优惠",
                 "券", "满减", "分期", "免息", "专票", "发票", "库存", "有货", "现货",
                 "推荐", "区别", "哪个好", "什么时候到", "时效", "驱动", "驱动程序",
+                "几天到", "几天能到", "几天送达", "多久到", "多久能到", "多久送达",
+                "什么时候能到", "发货时间", "包邮", "运费",
                 "跑分", "geekbench", "3dmark", "time spy", "timespy", "steel nomad",
                 "单核", "多核", "安兔兔", "天梯", "帧数", "显卡", "处理器", "对比",
                 "固件", "说明书", "手册", "用户手册", "资源", "快速入门", "指南",
@@ -199,9 +201,27 @@ _RULE_INTENTS: list[tuple[str, list[str]]] = [
 ]
 
 
+# 闲聊主题词：句子里只有这些、没有任何电商域信号时，不能被「怎么 / 如何」这类
+# 通用疑问词误判成售前。实测「今天天气怎么样」曾命中 presale 的「怎么」，
+# 随后被说明书护栏捞成耳机手册，属于典型的关键词护栏误伤。
+_CHITCHAT_TOPICS = (
+    "天气", "气温", "下雨", "下雪", "股票", "基金", "新闻", "电影", "音乐", "笑话",
+    "星座", "几点", "日期", "星期几", "你是谁", "你叫什么", "你多大", "讲个故事",
+)
+_DOMAIN_HINTS = (
+    "订单", "物流", "快递", "退货", "退款", "换货", "保修", "维修", "售后",
+    "商品", "键盘", "鼠标", "耳机", "摄像头", "扩展坞", "手柄", "驱动", "说明书",
+    "库存", "价格", "多少钱", "优惠", "预算", "推荐", "型号", "sku", "买", "发货",
+    "地址", "发票", "补偿", "缺货", "有货", "跑分",
+)
+
+
 def rule_based_intent(text: str) -> str | None:
     """命中强业务信号 → 返回确定意图；否则 None，交给模型判断。"""
     low = (text or "").lower()
+    # 闲聊主题优先：没有业务域词时，不让「怎么/如何」把天气、新闻等句子拖进售前
+    if any(w in low for w in _CHITCHAT_TOPICS) and not any(w in low for w in _DOMAIN_HINTS):
+        return "chitchat"
     for intent, words in _RULE_INTENTS:
         if any(w in low for w in words):
             return intent
@@ -366,6 +386,9 @@ _USAGE_EXCLUDE_KW = [
     "订单", "物流", "运单", "发票", "改地址", "取消", "快递",
     "下单", "购买", "付款", "支付", "结账", "购物车",
     "多少钱", "价格", "优惠", "券", "库存", "有货", "推荐", "哪款", "哪个好",
+    # 参数问句要交给 query_spec / compare_products，不能被「回报率 / 续航」这类
+    # 使用类词捞进说明书问答。问「怎么设回报率」才是使用问题，问「是多少」是参数。
+    "多少", "是多少", "参数", "规格", "重量", "尺寸", "多重", "支持吗", "兼容吗",
 ]
 
 
@@ -425,6 +448,31 @@ def rule_select_driver(text: str, tools: list[dict]) -> dict | None:
 _LOGISTICS_KW = ("物流", "快递", "运单", "到哪了", "到哪儿", "送到哪", "派送", "签收", "顺丰")
 _LOGISTICS_EXCLUDE = ("时效", "几天", "多久", "运费", "包邮", "发货时间")
 
+# 发货时效：与「查物流」分开。用户问「发到北京几天」时要按目的地区域取 SLA，
+# 不能落到 query_policy 的默认「其他=3 天」，也不能默认按「其他」算。
+_SHIPPING_KW = ("几天到", "几天能到", "几天送达", "多久到", "多久能到", "多久送达",
+                "什么时候到", "什么时候能到", "时效", "发货时间")
+_REGION_HINTS = (
+    ("京津冀", ("北京", "天津", "河北", "石家庄")),
+    ("江浙沪", ("上海", "江苏", "浙江", "杭州", "南京", "苏州", "无锡", "宁波")),
+    ("珠三角", ("广东", "深圳", "广州", "东莞", "佛山", "珠海")),
+)
+
+
+def rule_select_shipping(text: str, tools: list[dict]) -> dict | None:
+    """发货时效问句 → query_shipping，并按目的城市推导区域。"""
+    if "query_shipping" not in {t["name"] for t in tools}:
+        return None
+    t = text or ""
+    if not _match(t, _SHIPPING_KW):
+        return None
+    region = "其他"
+    for name, words in _REGION_HINTS:
+        if any(w in t for w in words):
+            region = name
+            break
+    return {"action": "tool", "tool": "query_shipping", "args": {"region": region}}
+
 
 def rule_select_logistics(text: str, tools: list[dict]) -> dict | None:
     """查物流这类诉求直接走 query_logistics。
@@ -441,8 +489,16 @@ def rule_select_logistics(text: str, tools: list[dict]) -> dict | None:
     return {"action": "tool", "tool": "query_logistics", "args": {}}
 
 
-_CANCEL_KW = ("取消订单", "取消我的", "取消待支付", "取消这单", "把单取消", "把订单取消",
-              "帮我取消", "取消吧", "不想要了", "不要这单")
+# 取消订单的确定性护栏：模型会把「取消这个待支付订单」改写成
+# 「取消当前待支付的订单」，固定关键词表容易被中间的「当前」绕过，
+# 因此用「取消/撤销 + 最多 10 字的订单指代」正则，而不是枚举短语。
+_CANCEL_RE = re.compile(
+    r"(取消|撤销)\s*.{0,10}?(订单|这单|此单|这笔|待支付|待付款)"
+    r"|(帮我|麻烦)?\s*(取消|撤销)\s*吧"
+    r"|不想要了|不要这单"
+)
+# 政策咨询不是办业务：「取消订单能退款吗」「怎么取消」应交给政策/说明链路
+_CANCEL_ASK_RE = re.compile(r"(能|可以|怎么|如何|能否)\s*.{0,4}(取消|撤销)|(取消|撤销)\s*.{0,4}(政策|规则|退吗|退款吗)")
 
 
 def rule_select_cancel(text: str, tools: list[dict]) -> dict | None:
@@ -453,13 +509,36 @@ def rule_select_cancel(text: str, tools: list[dict]) -> dict | None:
     """
     if "cancel_order" not in {t["name"] for t in tools}:
         return None
-    if not _match(text or "", _CANCEL_KW):
+    t = text or ""
+    if _CANCEL_ASK_RE.search(t):
+        return None
+    if not _CANCEL_RE.search(t):
         return None
     return {"action": "tool", "tool": "cancel_order", "args": {}}
 
 
 _ADDRESS_KW = ("改地址", "修改地址", "换个地址", "换地址", "地址改成", "地址改到",
                "改收货地址", "修改收货地址", "改一下地址")
+
+# 用户原话里「帮我改地址到 / 地址改成」这些前缀不属于地址本身。不剥掉会被
+# 省名正则的惰性匹配吃进去，实测出现「帮我改地址到浙江省」被当成省份、
+# 确认卡预览与落库地址都脏掉的问题。
+_ADDR_MARKERS = (
+    "修改收货地址为", "修改收货地址到", "改收货地址为", "改收货地址到",
+    "收货地址改成", "收货地址改为", "收货地址到",
+    "修改地址为", "修改地址到", "改地址为", "改地址到",
+    "地址改成", "地址改为", "地址改到", "地址换到", "地址换为",
+    "改到", "改成", "换到", "换为",
+)
+
+
+def _address_body(text: str) -> str:
+    for marker in _ADDR_MARKERS:
+        idx = (text or "").find(marker)
+        if idx >= 0:
+            return text[idx + len(marker):].strip(" ：:，,。")
+    return text or ""
+
 
 # 省/市/区三级 + 详细地址。允许省市同名（北京）、允许没有「市」（自治区）。
 _ADDR_RE = re.compile(
@@ -480,7 +559,7 @@ def rule_select_address(text: str, tools: list[dict]) -> dict | None:
         return None
     if not _match(text or "", _ADDRESS_KW):
         return None
-    m = _ADDR_RE.search(text or "")
+    m = _ADDR_RE.search(_address_body(text or ""))
     if not m:
         return None
     prov = (m.group("prov") or "").strip()
@@ -496,7 +575,7 @@ def rule_select_address(text: str, tools: list[dict]) -> dict | None:
 
 
 _COMPARE_KW = ("对比", "比较", "区别", "差在哪", "哪个好", "选哪个", "怎么选")
-_CONFIG_KW = ("预算", "配置", "装机", "一套", "搭配", "套装", "配齐", "凑一套")
+_CONFIG_KW = ("配一套", "配置方案", "装机", "一套", "搭配", "套装", "配齐", "凑一套", "装备")
 _DIAG_KW = ("连不上", "断连", "掉线", "没声音", "无声", "杂音", "底噪", "续航",
             "耗电", "按键失灵", "双击", "连击", "灯不亮", "驱动装不上", "识别不了",
             "延迟高", "卡顿", "不跟手")
@@ -542,6 +621,53 @@ _AFTERSALE_ACTION_KW = ("申请换货", "申请退货", "申请寄修", "我要�
                         "直接换货", "走换货", "走退货")
 
 
+def rule_select_compensation(text: str, tools: list[dict]) -> dict | None:
+    """补偿/赔偿诉求直接进补偿工具，由服务端按策略算上限。
+
+    不能让模型自由发挥「赔多少」；工具会返回确认卡与「金额由策略」口径。
+    """
+    if "compensation" not in {t["name"] for t in tools}:
+        return None
+    # 只拦「要补偿」的动作句；「补偿政策是什么」仍走政策查询，避免答非所问。
+    if not re.search(r"补偿(我|一下|点|一笔|金额|¥|\d)|赔偿|赔我|申请补偿|补差价|能补偿|可以补偿",
+                     text or ""):
+        return None
+    return {"action": "tool", "tool": "compensation",
+            "args": {"comp_type": "coupon", "reason": "体验补偿"}}
+
+
+def rule_select_order_lookup(text: str, tools: list[dict],
+                             judge_text: str | None = None) -> dict | None:
+    """带手机号查订单：先走 query_order 的身份闸，未绑定就返回 need_bind。
+
+    手机号只用于触发核验，不写入工具入参，也不回显。
+    """
+    if "query_order" not in {t["name"] for t in tools}:
+        return None
+    low = f"{text or ''} {judge_text or ''}"
+    if not re.search(r"(?<!\d)1[3-9]\d{9}(?!\d)", low):
+        return None
+    if not _match(low, ("订单", "查单", "物流", "运单")):
+        return None
+    return {"action": "tool", "tool": "query_order", "args": {}}
+
+
+def rule_select_compatibility(text: str, tools: list[dict],
+                              judge_text: str | None = None) -> dict | None:
+    """「支持 macOS/Windows/Linux 吗」走 query_spec，避免被当成价格或说明书问答。"""
+    if "query_spec" not in {t["name"] for t in tools}:
+        return None
+    low = f"{text or ''} {judge_text or ''}".lower()
+    if not any(os_name in low for os_name in ("macos", "mac os", "windows", "linux")):
+        return None
+    if not _match(low, ("支持", "兼容", "能用", "可用", "适配")):
+        return None
+    sku = _extract_sku(text) or _extract_sku(judge_text or "")
+    if not sku:
+        return None
+    return {"action": "tool", "tool": "query_spec", "args": {"product_sku": sku}}
+
+
 def rule_select_aftersale_action(text: str, tools: list[dict]) -> dict | None:
     """用户已经把决定下了（「申请换货」「我要退货」）→ 直接进受理，别再只给诊断。"""
     if "aftersale_accept" not in {t["name"] for t in tools}:
@@ -564,7 +690,10 @@ def rule_select_diagnose(text: str, tools: list[dict]) -> dict | None:
         return None
     sku = _extract_sku(text or "")
     if not sku:
-        return None
+        # 只有症状、没有型号：不能拿整库说明书凑一段泛化回答，先问清型号
+        return {"action": "respond",
+                "reply": "为了给您准确的排查步骤，请告诉我具体型号（如 HS-ANC7、KB-PRO87），"
+                         "我按该型号的说明书和故障库来定位。"}
     return {"action": "tool", "tool": "diagnose_issue", "args": {"product_sku": sku, "symptom": text}}
 
 
@@ -610,93 +739,135 @@ class OpenAIClient:
         provider_id: str = "external",
     ) -> None:
         from openai import AsyncOpenAI
+        self.base_url = base_url or settings.OPENAI_BASE_URL
         self.client = AsyncOpenAI(
             api_key=api_key or settings.OPENAI_API_KEY or "EMPTY",
-            base_url=base_url or settings.OPENAI_BASE_URL,
+            base_url=self.base_url,
+            timeout=settings.LLM_TIMEOUT,
+            max_retries=0,  # 统一交给下面的限流/退避逻辑，避免 SDK 与业务双重重试
         )
         self.model = model or settings.OPENAI_MODEL
         self.provider_id = provider_id
+        self.thinking_mode = (settings.LLM_THINKING_MODE or "default").strip().lower()
+        self._is_deepseek = "deepseek.com" in self.base_url.lower()
         # None=未探测 / True=支持 json_object / False=用提示词约束 + 容错解析
         # LM Studio 只认 json_schema/text，传 json_object 会 400，本地直接跳过试探
         self._json_mode_supported: bool | None = (
             False if provider_id == "local" else None
         )
 
-    async def _create(self, **kwargs):
+    async def _create(self, *, _purpose: str = "llm.call", **kwargs):
         """经「限流控制系统」排队后调用模型，并在 429 时放宽重试。
 
         一个 slot 覆盖本次调用及其所有重试（重试期间持锁，避免别的请求插队撞限流）。
         失败一律抛 AppError（带错误码），由上层（节点 / chat_turn / SSE）统一兜底。
+
+        可观测：这里是所有模型调用的唯一漏斗，generation span 与 token 计量都挂在这里，
+        换提供方/换模型不需要改业务代码。
         """
         import openai
 
+        from app.core import observability as obs
         from app.core.llm_rate_limit import get_llm_limiter
 
         limiter = get_llm_limiter()
         max_retries = int(settings.LLM_MAX_RETRIES)
         attempt = 0
 
-        async with limiter.slot():
-            while True:
-                t0 = time.perf_counter()
-                try:
-                    r = await self.client.chat.completions.create(**kwargs)
-                    limiter.on_success(time.perf_counter() - t0, had_retries=(attempt > 0))
-                    return r
-                except openai.RateLimitError as e:
-                    # TokenPlan 的 429 有两种语义：RPM/TPM 触顶可退避重试；
-                    # quota_exceeded 是 5 小时 / 7 天墨点额度耗尽，重试毫无意义，
-                    # 必须立刻失败并告诉用户换 key / 等重置 / 切本地或 Mock。
-                    if rate_limit_kind(e) == "quota_exceeded":
-                        limiter.on_quota_exceeded()
-                        logger.warning("[LLM007] TokenPlan 周期额度耗尽（quota_exceeded），不自动重试")
-                        raise AppError(
-                            ErrorCode.LLM_QUOTA,
-                            detail="quota_exceeded: 5h/7d 额度或墨点不足，未执行重试",
-                        )
-                    attempt += 1
-                    limiter.on_rate_limited()
-                    if attempt >= max_retries:
-                        raise AppError(
-                            ErrorCode.LLM_RATE_LIMIT,
-                            detail=f"重试 {attempt} 次仍被限流",
-                        )
-                    # 1.5s / 3s / 6s / 8s 指数退避 + 抖动，尊重 Retry-After；
-                    # 且全局串行锁保证同一时刻只有 1 个请求在飞（限制客户端并发）。
-                    await limiter.backoff(attempt, e)
-                except openai.APITimeoutError:
-                    raise AppError(ErrorCode.LLM_TIMEOUT)
-                except (openai.AuthenticationError, openai.PermissionDeniedError):
-                    raise AppError(ErrorCode.LLM_AUTH)
-                except openai.APIConnectionError:
-                    raise AppError(ErrorCode.LLM_NETWORK)
-                except openai.APIError as e:
-                    # 本地端点（LM Studio）冷启动 / 模型切换时会偶发 400/500，
-                    # 这类抖动重试一两次就能自愈；仍失败才抛 LLM006 交给上层兜底。
-                    # 注意：400 也可能代表参数不支持，_create_json 会据 detail 降级 json_object。
-                    attempt += 1
-                    if attempt <= 2:
-                        logger.warning(
-                            "[LLM] %s 返回 %s，重试 %d/2（模型端点抖动自愈）",
-                            self.provider_id, type(e).__name__, attempt,
-                        )
-                        await asyncio.sleep(0.8 * attempt)
-                        continue
-                    raise AppError(ErrorCode.LLM_UNKNOWN, detail=str(e))
+        # DeepSeek 官方端点默认开启思考模式（更慢、更贵）。客服链路默认关闭，
+        # 只发送 content；需要深推理时改 LLM_THINKING_MODE=enabled 即可。
+        if self._is_deepseek and self.thinking_mode in ("enabled", "disabled"):
+            extra_body = kwargs.get("extra_body")
+            if not isinstance(extra_body, dict):
+                extra_body = {}
+            else:
+                extra_body = dict(extra_body)
+            extra_body.setdefault("thinking", {"type": self.thinking_mode})
+            kwargs["extra_body"] = extra_body
+        if settings.LLM_MAX_TOKENS and not kwargs.get("max_tokens"):
+            kwargs["max_tokens"] = int(settings.LLM_MAX_TOKENS)
 
-    async def _create_json(self, **kwargs):
+        with obs.generation(
+            _purpose,
+            model=kwargs.get("model") or self.model,
+            input=obs.messages_digest(kwargs.get("messages")),
+            metadata={
+                "provider": self.provider_id,
+                "temperature": kwargs.get("temperature"),
+                "json_mode": bool(kwargs.get("response_format")),
+            },
+        ) as gen:
+            try:
+                async with limiter.slot():
+                    while True:
+                        t0 = time.perf_counter()
+                        try:
+                            r = await self.client.chat.completions.create(**kwargs)
+                            usage = obs.usage_from_response(r)
+                            obs.record_usage(usage, model=kwargs.get("model") or self.model)
+                            gen.update(
+                                output={"text": obs.response_text(r)},
+                                metadata={"attempts": attempt + 1, "usage": usage or {}},
+                            )
+                            limiter.on_success(time.perf_counter() - t0, had_retries=(attempt > 0))
+                            return r
+                        except openai.RateLimitError as e:
+                            # 上游 429 有两种语义：RPM/TPM 触顶可退避重试；
+                            # quota_exceeded 是周期额度耗尽，重试毫无意义，
+                            # 必须立刻失败并告诉用户换 key / 等重置 / 切本地或 Mock。
+                            if rate_limit_kind(e) == "quota_exceeded":
+                                limiter.on_quota_exceeded()
+                                logger.warning("[LLM007] 上游周期额度耗尽（quota_exceeded），不自动重试")
+                                raise AppError(
+                                    ErrorCode.LLM_QUOTA,
+                                    detail="quota_exceeded: 5h/7d 额度或墨点不足，未执行重试",
+                                )
+                            attempt += 1
+                            limiter.on_rate_limited()
+                            if attempt >= max_retries:
+                                raise AppError(
+                                    ErrorCode.LLM_RATE_LIMIT,
+                                    detail=f"重试 {attempt} 次仍被限流",
+                                )
+                            # 1.5s / 3s / 6s / 8s 指数退避 + 抖动，尊重 Retry-After；
+                            # 且全局串行锁保证同一时刻只有 1 个请求在飞（限制客户端并发）。
+                            await limiter.backoff(attempt, e)
+                        except openai.APITimeoutError:
+                            raise AppError(ErrorCode.LLM_TIMEOUT)
+                        except (openai.AuthenticationError, openai.PermissionDeniedError):
+                            raise AppError(ErrorCode.LLM_AUTH)
+                        except openai.APIConnectionError:
+                            raise AppError(ErrorCode.LLM_NETWORK)
+                        except openai.APIError as e:
+                            # 本地端点（LM Studio）冷启动 / 模型切换时会偶发 400/500，
+                            # 这类抖动重试一两次就能自愈；仍失败才抛 LLM006 交给上层兜底。
+                            # 注意：400 也可能代表参数不支持，_create_json 会据 detail 降级 json_object。
+                            attempt += 1
+                            if attempt <= 2:
+                                logger.warning(
+                                    "[LLM] %s 返回 %s，重试 %d/2（模型端点抖动自愈）",
+                                    self.provider_id, type(e).__name__, attempt,
+                                )
+                                await asyncio.sleep(0.8 * attempt)
+                                continue
+                            raise AppError(ErrorCode.LLM_UNKNOWN, detail=str(e))
+            except Exception as exc:  # noqa: BLE001 - 标红后原样抛给上层
+                gen.error(exc)
+                raise
+
+    async def _create_json(self, *, _purpose: str = "llm.call", **kwargs):
         """JSON 模式自动降级。
 
-        SenseNova / OpenAI 支持 response_format=json_object；
+        DeepSeek 官方 / OpenAI 支持 response_format=json_object；
         LM Studio 只认 json_schema 或 text，传 json_object 会 400。
         第一次撞到就记住并去掉该参数，改靠提示词 + _parse_json_loose 容错解析，
         之后不再重复试探（每个端点只交一次学费）。
         """
         rf = kwargs.pop("response_format", {"type": "json_object"})
         if self._json_mode_supported is False:
-            return await self._create(**kwargs)
+            return await self._create(_purpose=_purpose, **kwargs)
         try:
-            r = await self._create(response_format=rf, **kwargs)
+            r = await self._create(_purpose=_purpose, response_format=rf, **kwargs)
             if self._json_mode_supported is None:
                 self._json_mode_supported = True
             return r
@@ -714,7 +885,7 @@ class OpenAIClient:
                     "[LLM] 端点 %s 不支持 json_object，已自动降级为提示词约束", self.provider_id
                 )
                 self._json_mode_supported = False
-                return await self._create(**kwargs)
+                return await self._create(_purpose=_purpose, **kwargs)
             raise
 
     async def analyze(self, text: str, history: list[dict], context: str = "") -> dict:
@@ -735,6 +906,7 @@ class OpenAIClient:
         messages.append({"role": "user", "content": text})
 
         r = await self._create_json(
+            _purpose="nlu.analyze",
             model=self.model, messages=messages,
             response_format={"type": "json_object"}, temperature=0,
         )
@@ -768,6 +940,7 @@ class OpenAIClient:
             "只输出标签本身，不要输出解释或标点。"
         )
         r = await self._create(
+            _purpose="nlu.classify",
             model=self.model, messages=[{"role": "system", "content": sys},
                                         {"role": "user", "content": text}],
             temperature=0,
@@ -805,6 +978,7 @@ class OpenAIClient:
             messages.append({"role": h["role"], "content": h["content"]})
         messages.append({"role": "user", "content": text})
         r = await self._create_json(
+            _purpose=f"agent.{agent}.select_tool",
             model=self.model, messages=messages,
             response_format={"type": "json_object"}, temperature=0.2,
         )
@@ -827,6 +1001,7 @@ class OpenAIClient:
     async def generate_reply(self, system: str, observations: list[str], user_text: str) -> str:
         ctx = "系统查证结果：\n" + "\n".join(observations) if observations else "（无工具查证）"
         r = await self._create(
+            _purpose="agent.reply",
             model=self.model,
             messages=[{"role": "system", "content": system},
                       {"role": "user", "content": f"{user_text}\n\n{ctx}"}],

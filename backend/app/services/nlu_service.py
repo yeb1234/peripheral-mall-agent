@@ -171,6 +171,10 @@ def sanitize_nlu(data: Any, raw_text: str, context: str = "", max_sub: int = 3) 
         sr = _clean_text(item.get("rewritten"), "", 160)
         if sr:
             sub["rewritten"] = sr
+        # 子意图同样是模型输出，过一遍确定性护栏；避免「保修」被拆成售前咨询。
+        guard = rule_based_intent(f"{goal} {sub.get('rewritten', '')}")
+        if guard and guard != si:
+            sub["intent"] = guard
         subs.append(sub)
 
     return {

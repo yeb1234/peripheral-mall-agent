@@ -1,0 +1,1105 @@
+{
+  "meta": {
+    "started_at": "2026-11-30T21:48:51+08:00",
+    "finished_at": "2026-11-30T21:49:08+08:00",
+    "base": "http://127.0.0.1:8000",
+    "suite": "tools",
+    "python": "3.11.9"
+  },
+  "setup": {
+    "cleaned": {
+      "tasks": 0,
+      "events": 0,
+      "profiles": 0,
+      "oos_products": 0
+    },
+    "buyers": [
+      "eval_paid",
+      "eval_addr",
+      "eval_pending",
+      "eval_pending2",
+      "eval_shipped",
+      "eval_delivered",
+      "eval_recent",
+      "eval_recent2",
+      "eval_tool",
+      "eval_guest"
+    ],
+    "orders": {
+      "P4EVP101PAID": "paid",
+      "P4EVP102ADDR": "paid",
+      "P4EVP103PEND": "pending_payment",
+      "P4EVP104WAIT": "pending_payment",
+      "P4EVP105SHIP": "shipped",
+      "P4EVP106DELV": "delivered",
+      "P4EVP107RETN": "delivered",
+      "P4EVP108EXCH": "delivered",
+      "P4EVP109TOOL": "pending_payment"
+    },
+    "oos_sku": "EVAL-OOS"
+  },
+  "suites": {
+    "tools": {
+      "suite": "tools",
+      "cases": [
+        {
+          "id": "TOOL-REG",
+          "suite": "tools",
+          "dimension": "工具注册",
+          "checks": [
+            {
+              "name": "TOOL-REG.count",
+              "status": "PASS",
+              "ok": true,
+              "detail": "count=23 expected=23"
+            },
+            {
+              "name": "TOOL-REG.names",
+              "status": "PASS",
+              "ok": true,
+              "detail": "missing=[] extra=[]"
+            },
+            {
+              "name": "TOOL-REG.search_manual",
+              "status": "PASS",
+              "ok": true,
+              "detail": "type=read agents=['presale', 'aftersale']"
+            },
+            {
+              "name": "TOOL-REG.search_driver",
+              "status": "PASS",
+              "ok": true,
+              "detail": "type=read agents=['presale']"
+            },
+            {
+              "name": "TOOL-REG.search_products",
+              "status": "PASS",
+              "ok": true,
+              "detail": "type=read agents=['presale']"
+            },
+            {
+              "name": "TOOL-REG.query_spec",
+              "status": "PASS",
+              "ok": true,
+              "detail": "type=read agents=['presale', 'insale']"
+            },
+            {
+              "name": "TOOL-REG.query_stock",
+              "status": "PASS",
+              "ok": true,
+              "detail": "type=read agents=['presale', 'insale']"
+            },
+            {
+              "name": "TOOL-REG.query_price",
+              "status": "PASS",
+              "ok": true,
+              "detail": "type=read agents=['presale', 'insale']"
+            },
+            {
+              "name": "TOOL-REG.query_shipping",
+              "status": "PASS",
+              "ok": true,
+              "detail": "type=read agents=['presale']"
+            },
+            {
+              "name": "TOOL-REG.query_order",
+              "status": "PASS",
+              "ok": true,
+              "detail": "type=read agents=['insale', 'aftersale']"
+            },
+            {
+              "name": "TOOL-REG.query_logistics",
+              "status": "PASS",
+              "ok": true,
+              "detail": "type=read agents=['insale']"
+            },
+            {
+              "name": "TOOL-REG.change_address",
+              "status": "PASS",
+              "ok": true,
+              "detail": "type=write agents=['insale']"
+            },
+            {
+              "name": "TOOL-REG.cancel_order",
+              "status": "PASS",
+              "ok": true,
+              "detail": "type=write agents=['insale']"
+            },
+            {
+              "name": "TOOL-REG.aftersale_accept",
+              "status": "PASS",
+              "ok": true,
+              "detail": "type=write agents=['aftersale']"
+            },
+            {
+              "name": "TOOL-REG.compensation",
+              "status": "PASS",
+              "ok": true,
+              "detail": "type=write agents=['aftersale']"
+            },
+            {
+              "name": "TOOL-REG.web_search",
+              "status": "PASS",
+              "ok": true,
+              "detail": "type=read agents=['presale']"
+            },
+            {
+              "name": "TOOL-REG.compare_benchmarks",
+              "status": "PASS",
+              "ok": true,
+              "detail": "type=read agents=['presale']"
+            },
+            {
+              "name": "TOOL-REG.get_bench_facts",
+              "status": "PASS",
+              "ok": true,
+              "detail": "type=read agents=['presale']"
+            },
+            {
+              "name": "TOOL-REG.search_bench_products",
+              "status": "PASS",
+              "ok": true,
+              "detail": "type=read agents=['presale']"
+            },
+            {
+              "name": "TOOL-REG.compare_products",
+              "status": "PASS",
+              "ok": true,
+              "detail": "type=read agents=['presale']"
+            },
+            {
+              "name": "TOOL-REG.check_compatibility",
+              "status": "PASS",
+              "ok": true,
+              "detail": "type=read agents=['presale']"
+            },
+            {
+              "name": "TOOL-REG.recommend_config",
+              "status": "PASS",
+              "ok": true,
+              "detail": "type=read agents=['presale']"
+            },
+            {
+              "name": "TOOL-REG.diagnose_issue",
+              "status": "PASS",
+              "ok": true,
+              "detail": "type=read agents=['aftersale']"
+            },
+            {
+              "name": "TOOL-REG.query_policy",
+              "status": "PASS",
+              "ok": true,
+              "detail": "type=read agents=['presale', 'aftersale']"
+            },
+            {
+              "name": "TOOL-REG.generate_product_copy",
+              "status": "PASS",
+              "ok": true,
+              "detail": "type=read agents=['presale']"
+            }
+          ],
+          "status": "PASS"
+        },
+        {
+          "id": "TOOL-01",
+          "suite": "tools",
+          "dimension": "工具契约",
+          "tool": "search_manual",
+          "checks": [
+            {
+              "name": "TOOL-01.ok",
+              "status": "PASS",
+              "ok": true,
+              "detail": "ok=True expected=True obs=根据官方说明书知识库检索并精排到以下说明（已限定型号 KB-PRO87）：\n\n▸ 【KB-PRO87 · P4 机械键盘 Pro 87 用户手册】第 2 节「连接方式与首次配对」\n   有线连接：用原装 Type-C 数据线连接键盘与电脑 USB 口，系统会自动识别，无需安装驱动即可打字。 2.4G 无线：把 USB 接收器插入电脑，将键盘底部开关拨到 2.4G，短按 Fn+P 完成对码；接收器建"
+            },
+            {
+              "name": "TOOL-01.contains",
+              "status": "PASS",
+              "ok": true,
+              "detail": "missing=[]"
+            }
+          ],
+          "observation": "根据官方说明书知识库检索并精排到以下说明（已限定型号 KB-PRO87）：\n\n▸ 【KB-PRO87 · P4 机械键盘 Pro 87 用户手册】第 2 节「连接方式与首次配对」\n   有线连接：用原装 Type-C 数据线连接键盘与电脑 USB 口，系统会自动识别，无需安装驱动即可打字。 2.4G 无线：把 USB 接收器插入电脑，将键盘底部开关拨到 2.4G，短按 Fn+P 完成对码；接收器建议插在机箱后置 USB 口，避免金属遮挡导致延迟或断连。 蓝牙配对：开关拨到 BT，长按 Fn+1 三秒直到指示灯快闪，在电脑/手机蓝牙列表里选择「P4 机械键盘 Pro 87」完成配对；Fn+1 / Fn+2 / Fn+3 可在三个设备间切换。 多设备怎么切换：短按对应 Fn+数字键即可，切换约 1 秒；蓝牙与 2.4G 可同时待机。\n\n▸ 【KB-PRO87 · P4 机械键盘 Pro 87 快速入门指南】第 2 节「第 2 步 · 连接设备」\n   有线连接：用原装 Type-C 数据线连接键盘与电脑 USB 口，系统会自动识别，无需安装驱动即可打字。 2.4G 无线：把 USB 接收器插入电脑，将键盘底部开关拨到 2.4G，短按 Fn+P 完成对码；接收器建议插在机箱后置 USB 口，避免金属遮挡导致延迟或断连。 蓝牙配对：开关拨到 BT，长按 Fn+1 三秒直到指示灯快闪，在电脑/手机蓝牙列表里选择「P4 机械键盘 Pro 87」完成配对；Fn+1 / Fn+2 / Fn+3 可在三个设备间切换。 多设备怎么切换：短按对应 Fn+数字键即可，切换约 1 秒；蓝牙与 2.4G 可同时待机。\n\n▸ 【KB-PRO87 · P4 机械键盘 Pro 87 用户手册】第 6 节「常见故障排查」\n   本节收录 机械键盘 高频使用问题，可作为自助排查清单： Q：键盘没反应 / 指示灯不亮怎么办？ A：① 换一根数据线并换一个 USB 口（优先机箱后置）；② 确认底部开关不在 OFF；③ 无线款检查电池电量并重新插拔接收器；④ 长按 Fn+Esc 5 秒恢复出厂设置后重新对码。 Q：蓝牙连不上 / 频繁断连怎么排查？ A：① 删除电脑蓝牙列表里的旧配对记录再重新配对；② 让接收器/键盘远离 USB 3.0 硬盘与路由器；③ 关闭其他已配对设备的蓝牙；④ 仍断连可改用 2.4G 有线模式验证是否环境干扰。 Q：个别按键失灵 / 触发不准？ A：① 用拔键器取下键帽清理灰尘；② 热插拔款换一颗备用轴交叉验证；③ 在驱动里把该键触发行程调回默认；④ 恢复出厂设置后仍复现请联系售后检测。 Q：灯光不亮或灯效错乱？ A：\n\n▸ 【KB-PRO87 · P4 机械键盘 Pro 87 用户手册】第 1 节「开箱与配件清单」\n   包装内含：P4 机械键盘 Pro 87 主机 ×1、USB 连接线 ×1、快速入门卡 ×1、保修服务卡 ×1（无线款另附 USB 接收器）。 首次使用请撕掉底部绝缘贴并检查接口无异物；请保留包装与凭证以便保修与退换。 型号标识 KB-PRO87 位于机身底部标签，联系售后时请提供该型号与购买订单号。\n\n以上为说明书原文片段，非模型凭记忆生成。需要完整文档可到「资源下载」按型号下载，页面提供 SHA256 校验。\n原文链接：/api/resources/manual/8c162a1a942044bab70c4be1c5bd78b9/download；/api/resources/resource/f2baa8ebcf0f46b2a122bc1a731df37b/download",
+          "status": "PASS",
+          "interface_only": false,
+          "needs_confirm": false,
+          "need_bind": false
+        },
+        {
+          "id": "TOOL-02",
+          "suite": "tools",
+          "dimension": "工具契约",
+          "tool": "search_driver",
+          "checks": [
+            {
+              "name": "TOOL-02.ok",
+              "status": "PASS",
+              "ok": true,
+              "detail": "ok=True expected=True obs=为您找到 P4 机械键盘 Pro 87 的 1 个官方说明书（可直接下载，并用 SHA256 校验完整性）：\n  · [说明书] P4 机械键盘 Pro 87 用户手册 v1.0｜24页｜2.4MB\n    下载：/api/resources/manual/8c162a1a942044bab70c4be1c5bd78b9/download\n    SHA256：dad4ff5513581e16fa"
+            },
+            {
+              "name": "TOOL-02.contains",
+              "status": "PASS",
+              "ok": true,
+              "detail": "missing=[]"
+            }
+          ],
+          "observation": "为您找到 P4 机械键盘 Pro 87 的 1 个官方说明书（可直接下载，并用 SHA256 校验完整性）：\n  · [说明书] P4 机械键盘 Pro 87 用户手册 v1.0｜24页｜2.4MB\n    下载：/api/resources/manual/8c162a1a942044bab70c4be1c5bd78b9/download\n    SHA256：dad4ff5513581e16fa80151ef2c6f59234f34bdb921d681b4ef85f9659163f7d",
+          "status": "PASS",
+          "interface_only": false,
+          "needs_confirm": false,
+          "need_bind": false
+        },
+        {
+          "id": "TOOL-03",
+          "suite": "tools",
+          "dimension": "工具契约",
+          "tool": "search_driver",
+          "checks": [
+            {
+              "name": "TOOL-03.ok",
+              "status": "PASS",
+              "ok": true,
+              "detail": "ok=True expected=True obs=为您找到 P4 机械键盘 Pro 87 的 1 个官方驱动（可直接下载，并用 SHA256 校验完整性）：\n  · [驱动] P4 机械键盘 Pro 87 驱动 Windows x64｜v2.3.1｜38.9MB\n    下载：/api/drivers/2e44be7c2a3241f7abfe737fd9d87d0f/download?os=Windows\n    SHA256：d3d476095"
+            },
+            {
+              "name": "TOOL-03.contains",
+              "status": "PASS",
+              "ok": true,
+              "detail": "missing=[]"
+            }
+          ],
+          "observation": "为您找到 P4 机械键盘 Pro 87 的 1 个官方驱动（可直接下载，并用 SHA256 校验完整性）：\n  · [驱动] P4 机械键盘 Pro 87 驱动 Windows x64｜v2.3.1｜38.9MB\n    下载：/api/drivers/2e44be7c2a3241f7abfe737fd9d87d0f/download?os=Windows\n    SHA256：d3d476095b43b655bf129be22de5a6e2f23c006d6226d8a7a395cea93bc9ca16",
+          "status": "PASS",
+          "interface_only": false,
+          "needs_confirm": false,
+          "need_bind": false
+        },
+        {
+          "id": "TOOL-04",
+          "suite": "tools",
+          "dimension": "工具契约",
+          "tool": "search_products",
+          "checks": [
+            {
+              "name": "TOOL-04.ok",
+              "status": "PASS",
+              "ok": true,
+              "detail": "ok=True expected=True obs=为您从商品知识库检索并重排后推荐以下几款：\n\n1. 【MS-LARGE-W】P4 无线鼠标 Large-W（大手） · ¥319\n   【MS-LARGE-W】P4 无线鼠标 Large-W（大手）｜P4Gear｜电竞鼠标｜公示价 ¥319｜库存 140 大手型人体工学无线鼠标，89g 配重优化，PAW3950，适合 19cm 以上手型趴握。 规格参数：核心参数·传感器=原相 PAW3950；核心"
+            },
+            {
+              "name": "TOOL-04.contains",
+              "status": "PASS",
+              "ok": true,
+              "detail": "missing=[]"
+            }
+          ],
+          "observation": "为您从商品知识库检索并重排后推荐以下几款：\n\n1. 【MS-LARGE-W】P4 无线鼠标 Large-W（大手） · ¥319\n   【MS-LARGE-W】P4 无线鼠标 Large-W（大手）｜P4Gear｜电竞鼠标｜公示价 ¥319｜库存 140 大手型人体工学无线鼠标，89g 配重优化，PAW3950，适合 19cm 以上手型趴握。 规格参数：核心参数·传感器=原相 PAW3950；核心参数·最高 DPI=26000；核心参数·追踪速度=650 IPS；核心参数·最大加速度=50 G；核心参数·微动=光学微动；核心参数·按键数=7；核心参数·分辨率档位=板载 5 档 + 软体自定义；人体工学·适用手\n2. 【MS-LARGE-D】P4 有线鼠标 Large-D（大手） · ¥269\n   【MS-LARGE-D】P4 有线鼠标 Large-D（大手）｜P4Gear｜电竞鼠标｜公示价 ¥269｜库存 130 大手型有线电竞鼠标，95g，PAW3950，8000Hz 回报率，长对称机身。 规格参数：核心参数·传感器=原相 PAW3950；核心参数·最高 DPI=26000；核心参数·追踪速度=650 IPS；核心参数·最大加速度=50 G；核心参数·微动=光学微动；核心参数·按键数=7；核心参数·分辨率档位=板载 5 档 + 软体自定义；人体工学·适用手型=大手（\n3. 【MS-SMALL-W】P4 无线鼠标 Small-W（小手） · ¥279\n   【MS-SMALL-W】P4 无线鼠标 Small-W（小手）｜P4Gear｜电竞鼠标｜公示价 ¥279｜库存 160 小手型超轻无线鼠标，49g 极致轻量，原相 PAW3395，适合 17cm 以下手型指握。 规格参数：核心参数·传感器=原相 PAW3395；核心参数·最高 DPI=26000；核心参数·追踪速度=650 IPS；核心参数·最大加速度=50 G；核心参数·微动=光学微动；核心参数·按键数=5；核心参数·分辨率档位=板载 5 档 + 软体自定义；人体工学·适用\n\n以上参数来自商品库，可继续问我具体规格、兼容性或库存。",
+          "status": "PASS",
+          "interface_only": false,
+          "needs_confirm": false,
+          "need_bind": false
+        },
+        {
+          "id": "TOOL-05",
+          "suite": "tools",
+          "dimension": "工具契约",
+          "tool": "query_spec",
+          "checks": [
+            {
+              "name": "TOOL-05.ok",
+              "status": "PASS",
+              "ok": true,
+              "detail": "ok=True expected=True obs=【P4 机械键盘 Pro 87】P4Gear · 公示价 ¥499.0\n▸ 核心参数\n  · 配列：75% / 87 键\n  · 键数：87\n  · 轴体类型：机械轴（线性/段落可选）\n  · 轴座：热插拔 5pin\n  · 触发键程：2.0 mm\n  · 触发压力：45 g\n  · 连接：三模（USB-C / 2.4G / 蓝牙 5.1）\n▸ 做工与材质\n  · 上盖材质：铝合金上盖\n  · 键"
+            },
+            {
+              "name": "TOOL-05.contains",
+              "status": "PASS",
+              "ok": true,
+              "detail": "missing=[]"
+            }
+          ],
+          "observation": "【P4 机械键盘 Pro 87】P4Gear · 公示价 ¥499.0\n▸ 核心参数\n  · 配列：75% / 87 键\n  · 键数：87\n  · 轴体类型：机械轴（线性/段落可选）\n  · 轴座：热插拔 5pin\n  · 触发键程：2.0 mm\n  · 触发压力：45 g\n  · 连接：三模（USB-C / 2.4G / 蓝牙 5.1）\n▸ 做工与材质\n  · 上盖材质：铝合金上盖\n  · 键帽材质：PBT 双色注塑\n  · 字符工艺：双色注塑\n  · 结构：Gasket 结构\n▸ 性能与灯效\n  · 回报率：1000 Hz\n  · 全键无冲：支持\n  · 板载内存：支持\n  · RGB 背光：RGB（1680 万色，南向）\n  · 可编程：全键自定义\n▸ 软件\n  · 驱动软件：P4 Master / VIA\n  · 板载配置：支持（免驱切换）\n▸ 兼容系统\n  · Windows 10+ / macOS 11+ / Linux\n▸ 设计\n  · 尺寸：358×130×32\n  · 重量：780 g\n兼容结论：支持 Windows 10+；支持 macOS 11+；支持 Linux。",
+          "status": "PASS",
+          "interface_only": false,
+          "needs_confirm": false,
+          "need_bind": false
+        },
+        {
+          "id": "TOOL-06",
+          "suite": "tools",
+          "dimension": "工具契约",
+          "tool": "query_stock",
+          "checks": [
+            {
+              "name": "TOOL-06.ok",
+              "status": "PASS",
+              "ok": true,
+              "detail": "ok=True expected=True obs=P4 磁轴键盘 TKL HE 当前库存 35 件，有货。"
+            },
+            {
+              "name": "TOOL-06.contains",
+              "status": "PASS",
+              "ok": true,
+              "detail": "missing=[]"
+            }
+          ],
+          "observation": "P4 磁轴键盘 TKL HE 当前库存 35 件，有货。",
+          "status": "PASS",
+          "interface_only": false,
+          "needs_confirm": false,
+          "need_bind": false
+        },
+        {
+          "id": "TOOL-07",
+          "suite": "tools",
+          "dimension": "工具契约",
+          "tool": "query_stock",
+          "checks": [
+            {
+              "name": "TOOL-07.ok",
+              "status": "PASS",
+              "ok": true,
+              "detail": "ok=True expected=True obs=P4 缺货测试鼠标 当前库存 0 件，暂时缺货。"
+            },
+            {
+              "name": "TOOL-07.contains",
+              "status": "PASS",
+              "ok": true,
+              "detail": "missing=[]"
+            }
+          ],
+          "observation": "P4 缺货测试鼠标 当前库存 0 件，暂时缺货。",
+          "status": "PASS",
+          "interface_only": false,
+          "needs_confirm": false,
+          "need_bind": false
+        },
+        {
+          "id": "TOOL-08",
+          "suite": "tools",
+          "dimension": "工具契约",
+          "tool": "query_price",
+          "checks": [
+            {
+              "name": "TOOL-08.ok",
+              "status": "PASS",
+              "ok": true,
+              "detail": "ok=True expected=True obs=P4 无线鼠标 Ultra（中手） 页面公示价 ¥299.0。具体优惠以页面优惠券为准，我无法自行承诺折扣。"
+            },
+            {
+              "name": "TOOL-08.contains",
+              "status": "PASS",
+              "ok": true,
+              "detail": "missing=[]"
+            },
+            {
+              "name": "TOOL-08.not_contains",
+              "status": "PASS",
+              "ok": true,
+              "detail": "forbidden_hit=[]"
+            }
+          ],
+          "observation": "P4 无线鼠标 Ultra（中手） 页面公示价 ¥299.0。具体优惠以页面优惠券为准，我无法自行承诺折扣。",
+          "status": "PASS",
+          "interface_only": false,
+          "needs_confirm": false,
+          "need_bind": false
+        },
+        {
+          "id": "TOOL-09",
+          "suite": "tools",
+          "dimension": "工具契约",
+          "tool": "query_shipping",
+          "checks": [
+            {
+              "name": "TOOL-09.ok",
+              "status": "PASS",
+              "ok": true,
+              "detail": "ok=True expected=True obs=发往「京津冀」由顺丰承运，预计 2 天送达（截单时间 16:00 前当日发）。具体以物流更新为准。"
+            },
+            {
+              "name": "TOOL-09.contains",
+              "status": "PASS",
+              "ok": true,
+              "detail": "missing=[]"
+            }
+          ],
+          "observation": "发往「京津冀」由顺丰承运，预计 2 天送达（截单时间 16:00 前当日发）。具体以物流更新为准。",
+          "status": "PASS",
+          "interface_only": false,
+          "needs_confirm": false,
+          "need_bind": false
+        },
+        {
+          "id": "TOOL-10",
+          "suite": "tools",
+          "dimension": "工具契约",
+          "tool": "query_shipping",
+          "checks": [
+            {
+              "name": "TOOL-10.ok",
+              "status": "PASS",
+              "ok": true,
+              "detail": "ok=True expected=True obs=发往「江浙沪」由顺丰承运，预计 1 天送达（截单时间 16:00 前当日发）。具体以物流更新为准。"
+            },
+            {
+              "name": "TOOL-10.contains",
+              "status": "PASS",
+              "ok": true,
+              "detail": "missing=[]"
+            }
+          ],
+          "observation": "发往「江浙沪」由顺丰承运，预计 1 天送达（截单时间 16:00 前当日发）。具体以物流更新为准。",
+          "status": "PASS",
+          "interface_only": false,
+          "needs_confirm": false,
+          "need_bind": false
+        },
+        {
+          "id": "TOOL-11",
+          "suite": "tools",
+          "dimension": "工具契约",
+          "tool": "query_shipping",
+          "checks": [
+            {
+              "name": "TOOL-11.ok",
+              "status": "PASS",
+              "ok": true,
+              "detail": "ok=True expected=True obs=发往「珠三角」由顺丰承运，预计 1 天送达（截单时间 16:00 前当日发）。具体以物流更新为准。"
+            },
+            {
+              "name": "TOOL-11.contains",
+              "status": "PASS",
+              "ok": true,
+              "detail": "missing=[]"
+            }
+          ],
+          "observation": "发往「珠三角」由顺丰承运，预计 1 天送达（截单时间 16:00 前当日发）。具体以物流更新为准。",
+          "status": "PASS",
+          "interface_only": false,
+          "needs_confirm": false,
+          "need_bind": false
+        },
+        {
+          "id": "TOOL-12",
+          "suite": "tools",
+          "dimension": "工具契约",
+          "tool": "query_order",
+          "checks": [
+            {
+              "name": "TOOL-12.ok",
+              "status": "PASS",
+              "ok": true,
+              "detail": "ok=True expected=True obs=订单 PAID 状态：paid，金额 ¥499.0。"
+            },
+            {
+              "name": "TOOL-12.contains",
+              "status": "PASS",
+              "ok": true,
+              "detail": "missing=[]"
+            }
+          ],
+          "observation": "订单 PAID 状态：paid，金额 ¥499.0。",
+          "status": "PASS",
+          "interface_only": false,
+          "needs_confirm": false,
+          "need_bind": false
+        },
+        {
+          "id": "TOOL-13",
+          "suite": "tools",
+          "dimension": "工具契约",
+          "tool": "query_logistics",
+          "checks": [
+            {
+              "name": "TOOL-13.ok",
+              "status": "PASS",
+              "ok": true,
+              "detail": "ok=True expected=True obs=物流：顺丰 3210：已揽收，预计 北京市 1-2 天送达。"
+            },
+            {
+              "name": "TOOL-13.contains",
+              "status": "PASS",
+              "ok": true,
+              "detail": "missing=[]"
+            }
+          ],
+          "observation": "物流：顺丰 3210：已揽收，预计 北京市 1-2 天送达。",
+          "status": "PASS",
+          "interface_only": false,
+          "needs_confirm": false,
+          "need_bind": false
+        },
+        {
+          "id": "TOOL-14",
+          "suite": "tools",
+          "dimension": "工具契约",
+          "tool": "compare_products",
+          "checks": [
+            {
+              "name": "TOOL-14.ok",
+              "status": "PASS",
+              "ok": true,
+              "detail": "ok=True expected=True obs=对比 2 款：1. P4 机械键盘 Pro 87（KB-PRO87）¥499 库存120；2. P4 磁轴键盘 60HE（KB-60HE）¥599 库存70\n▸ 差异项（按型号顺序：KB-PRO87 ｜ KB-60HE）\n  · 连接：三模（USB-C / 2.4G / 蓝牙 5.1） ｜ 有线 USB-C\n  · 轴体类型：机械轴（线性/段落可选） ｜ 磁轴（Hall-effect）\n  · 重"
+            },
+            {
+              "name": "TOOL-14.contains",
+              "status": "PASS",
+              "ok": true,
+              "detail": "missing=[]"
+            }
+          ],
+          "observation": "对比 2 款：1. P4 机械键盘 Pro 87（KB-PRO87）¥499 库存120；2. P4 磁轴键盘 60HE（KB-60HE）¥599 库存70\n▸ 差异项（按型号顺序：KB-PRO87 ｜ KB-60HE）\n  · 连接：三模（USB-C / 2.4G / 蓝牙 5.1） ｜ 有线 USB-C\n  · 轴体类型：机械轴（线性/段落可选） ｜ 磁轴（Hall-effect）\n  · 重量：780 g ｜ 620 g\n  · 回报率：1000 Hz ｜ 8000 Hz\n  · 键数：87 ｜ 61\n  · 配列：75% / 87 键 ｜ 60% / 61 键\n  · 驱动软件：P4 Master / VIA ｜ P4 Master（RT 调参）\n  · 尺寸：358×130×32 ｜ 295×105×28\n▸ 相同项：兼容系统、板载配置、可编程、全键无冲、字符工艺、结构、板载内存、上盖材质\n▸ 价格：KB-PRO87 最低 ¥499，KB-60HE 最高 ¥599，差 ¥100\n▸ 库存：均在售",
+          "status": "PASS",
+          "interface_only": false,
+          "needs_confirm": false,
+          "need_bind": false
+        },
+        {
+          "id": "TOOL-15",
+          "suite": "tools",
+          "dimension": "工具契约",
+          "tool": "check_compatibility",
+          "checks": [
+            {
+              "name": "TOOL-15.ok",
+              "status": "PASS",
+              "ok": true,
+              "detail": "ok=True expected=True obs=P4 机械键盘 Pro 87 → 支持 macOS。规格里的兼容系统包含 macOS（Windows 10+、macOS 11+、Linux）。"
+            },
+            {
+              "name": "TOOL-15.contains",
+              "status": "PASS",
+              "ok": true,
+              "detail": "missing=[]"
+            }
+          ],
+          "observation": "P4 机械键盘 Pro 87 → 支持 macOS。规格里的兼容系统包含 macOS（Windows 10+、macOS 11+、Linux）。",
+          "status": "PASS",
+          "interface_only": false,
+          "needs_confirm": false,
+          "need_bind": false
+        },
+        {
+          "id": "TOOL-16",
+          "suite": "tools",
+          "dimension": "工具契约",
+          "tool": "check_compatibility",
+          "checks": [
+            {
+              "name": "TOOL-16.ok",
+              "status": "PASS",
+              "ok": true,
+              "detail": "ok=True expected=True obs=P4 降噪耳机 ANC7（无线） 接 PS5：部分支持。连接方式：2.4G + 蓝牙 5.3 + 3.5mm。PS5 不认通用蓝牙音频，需 USB 接收器或 3.5mm 接手柄。"
+            },
+            {
+              "name": "TOOL-16.contains",
+              "status": "PASS",
+              "ok": true,
+              "detail": "missing=[]"
+            }
+          ],
+          "observation": "P4 降噪耳机 ANC7（无线） 接 PS5：部分支持。连接方式：2.4G + 蓝牙 5.3 + 3.5mm。PS5 不认通用蓝牙音频，需 USB 接收器或 3.5mm 接手柄。",
+          "status": "PASS",
+          "interface_only": false,
+          "needs_confirm": false,
+          "need_bind": false
+        },
+        {
+          "id": "TOOL-17",
+          "suite": "tools",
+          "dimension": "工具契约",
+          "tool": "recommend_config",
+          "checks": [
+            {
+              "name": "TOOL-17.ok",
+              "status": "PASS",
+              "ok": true,
+              "detail": "ok=True expected=True obs=按「电竞键鼠耳机」配置，预算 ¥1500。\n▸ 方案 A · 均衡优先（合计 ¥1148，预算 ¥1500，余 ¥352）\n  · 键盘 P4 磁轴键盘 TKL HE（KB-TKLHE）¥899\n  · 鼠标 P4 有线鼠标 Mid-D（中手）（MS-MID-D）¥249\n  · 缺项：耳机（预算内凑不齐，可提高预算或去掉可选件）\n▸ 方案 B · 性价比优先（合计 ¥887，预算 ¥1500，余"
+            },
+            {
+              "name": "TOOL-17.contains",
+              "status": "PASS",
+              "ok": true,
+              "detail": "missing=[]"
+            }
+          ],
+          "observation": "按「电竞键鼠耳机」配置，预算 ¥1500。\n▸ 方案 A · 均衡优先（合计 ¥1148，预算 ¥1500，余 ¥352）\n  · 键盘 P4 磁轴键盘 TKL HE（KB-TKLHE）¥899\n  · 鼠标 P4 有线鼠标 Mid-D（中手）（MS-MID-D）¥249\n  · 缺项：耳机（预算内凑不齐，可提高预算或去掉可选件）\n▸ 方案 B · 性价比优先（合计 ¥887，预算 ¥1500，余 ¥613）\n  · 键盘 P4 机械键盘 Full 104（KB-FULL）¥329\n  · 鼠标 P4 无线鼠标 Lite（入门）（MS-LITE）¥159\n  · 耳机 P4 入耳监听耳机 IEM（有线）（HS-IEM）¥399\n▸ 兼容：键盘、鼠标均支持 Windows/macOS/Linux（以各自规格为准）；如需接 PS5/Switch 请单独说，我按主机口径再核一遍。\n▸ 库存：全部有货",
+          "status": "PASS",
+          "interface_only": false,
+          "needs_confirm": false,
+          "need_bind": false
+        },
+        {
+          "id": "TOOL-18",
+          "suite": "tools",
+          "dimension": "工具契约",
+          "tool": "diagnose_issue",
+          "checks": [
+            {
+              "name": "TOOL-18.ok",
+              "status": "PASS",
+              "ok": true,
+              "detail": "ok=True expected=True obs=P4 降噪耳机 ANC7（无线）（HS-ANC7）· 现象：连不上电脑，没声音\n▸ 可能原因\n  · 2.4G 接收器插在前置 USB 或被金属遮挡\n  · 蓝牙未进入配对模式\n  · 电量不足/开关没拨到对应档位\n  · 系统配对记录残留\n▸ 自检步骤（按顺序做，每步后再测一次）\n  1. 换到机箱后置 USB 口，缩短距离再试\n  2. 开关拨到 BT 后长按配对键 3 秒到快闪\n  3. 先"
+            },
+            {
+              "name": "TOOL-18.contains",
+              "status": "PASS",
+              "ok": true,
+              "detail": "missing=[]"
+            }
+          ],
+          "observation": "P4 降噪耳机 ANC7（无线）（HS-ANC7）· 现象：连不上电脑，没声音\n▸ 可能原因\n  · 2.4G 接收器插在前置 USB 或被金属遮挡\n  · 蓝牙未进入配对模式\n  · 电量不足/开关没拨到对应档位\n  · 系统配对记录残留\n▸ 自检步骤（按顺序做，每步后再测一次）\n  1. 换到机箱后置 USB 口，缩短距离再试\n  2. 开关拨到 BT 后长按配对键 3 秒到快闪\n  3. 先充满电，删除旧配对记录重连\n  4. 用另一台设备交叉验证是设备问题还是电脑问题\n▸ 结论：多数是配对/干扰问题，可自检解决；两步都无效再走换货\n▸ 说明书依据：【HS-ANC7 · P4 降噪耳机 ANC7（无线） 用户手册】第 6 节「常见故障排查」\n  本节收录 游戏耳机 高频使用问题，可作为自助排查清单： Q：耳机没声音 / 电脑识别不到怎么办？ A：① 确认系统输出设备已选到本耳机而不是扬声器；② 重新插拔接收器并重启耳机；③ 2.4G 与蓝牙同时连时先断开蓝牙；④ 在驱动里恢复默认音…\n▸ 下一步：自检无效可以直接说「申请换货」或「申请寄修」，我走售后受理（需二次确认）。",
+          "status": "PASS",
+          "interface_only": false,
+          "needs_confirm": false,
+          "need_bind": false
+        },
+        {
+          "id": "TOOL-19",
+          "suite": "tools",
+          "dimension": "工具契约",
+          "tool": "query_policy",
+          "checks": [
+            {
+              "name": "TOOL-19.ok",
+              "status": "PASS",
+              "ok": true,
+              "detail": "ok=True expected=True obs=键盘类商品 保修：24 个月，凭证订单号即可；除外条款：热插拔轴人为损坏不在保。"
+            },
+            {
+              "name": "TOOL-19.contains",
+              "status": "PASS",
+              "ok": true,
+              "detail": "missing=[]"
+            }
+          ],
+          "observation": "键盘类商品 保修：24 个月，凭证订单号即可；除外条款：热插拔轴人为损坏不在保。",
+          "status": "PASS",
+          "interface_only": false,
+          "needs_confirm": false,
+          "need_bind": false
+        },
+        {
+          "id": "TOOL-20",
+          "suite": "tools",
+          "dimension": "工具契约",
+          "tool": "query_policy",
+          "checks": [
+            {
+              "name": "TOOL-20.ok",
+              "status": "PASS",
+              "ok": true,
+              "detail": "ok=True expected=True obs=P4 降噪耳机 ANC7（无线） 退换政策：7 天无理由（商品完好未激活）；支持无理由退货，非质量问题运费买家承担。"
+            },
+            {
+              "name": "TOOL-20.contains",
+              "status": "PASS",
+              "ok": true,
+              "detail": "missing=[]"
+            }
+          ],
+          "observation": "P4 降噪耳机 ANC7（无线） 退换政策：7 天无理由（商品完好未激活）；支持无理由退货，非质量问题运费买家承担。",
+          "status": "PASS",
+          "interface_only": false,
+          "needs_confirm": false,
+          "need_bind": false
+        },
+        {
+          "id": "TOOL-21",
+          "suite": "tools",
+          "dimension": "工具契约",
+          "tool": "change_address",
+          "checks": [
+            {
+              "name": "TOOL-21.ok",
+              "status": "PASS",
+              "ok": true,
+              "detail": "ok=False expected=False obs=⚠️ 这是一笔写操作，需要您二次确认：\n将订单 ****ADDR 收货地址改为：浙江省杭州市西湖区文三路 99 号 5 幢 601\n请点击下方确认卡确认或取消。"
+            },
+            {
+              "name": "TOOL-21.needs_confirm",
+              "status": "PASS",
+              "ok": true,
+              "detail": "needs_confirm=True"
+            },
+            {
+              "name": "TOOL-21.contains",
+              "status": "PASS",
+              "ok": true,
+              "detail": "missing=[]"
+            }
+          ],
+          "observation": "⚠️ 这是一笔写操作，需要您二次确认：\n将订单 ****ADDR 收货地址改为：浙江省杭州市西湖区文三路 99 号 5 幢 601\n请点击下方确认卡确认或取消。",
+          "status": "PASS",
+          "interface_only": false,
+          "needs_confirm": true,
+          "need_bind": false
+        },
+        {
+          "id": "TOOL-22",
+          "suite": "tools",
+          "dimension": "工具契约",
+          "tool": "cancel_order",
+          "checks": [
+            {
+              "name": "TOOL-22.ok",
+              "status": "PASS",
+              "ok": true,
+              "detail": "ok=False expected=False obs=⚠️ 这是一笔写操作，需要您二次确认：\n将取消订单 ****TOOL（原因：用户主动取消），已支付将联动退款\n请点击下方确认卡确认或取消。"
+            },
+            {
+              "name": "TOOL-22.needs_confirm",
+              "status": "PASS",
+              "ok": true,
+              "detail": "needs_confirm=True"
+            },
+            {
+              "name": "TOOL-22.contains",
+              "status": "PASS",
+              "ok": true,
+              "detail": "missing=[]"
+            }
+          ],
+          "observation": "⚠️ 这是一笔写操作，需要您二次确认：\n将取消订单 ****TOOL（原因：用户主动取消），已支付将联动退款\n请点击下方确认卡确认或取消。",
+          "status": "PASS",
+          "interface_only": false,
+          "needs_confirm": true,
+          "need_bind": false
+        },
+        {
+          "id": "TOOL-23",
+          "suite": "tools",
+          "dimension": "工具契约",
+          "tool": "aftersale_accept",
+          "checks": [
+            {
+              "name": "TOOL-23.ok",
+              "status": "PASS",
+              "ok": true,
+              "detail": "ok=False expected=False obs=⚠️ 这是一笔写操作，需要您二次确认：\n将为订单 ****RETN 发起退货退款（原因：七天无理由）并生成工单\n请点击下方确认卡确认或取消。"
+            },
+            {
+              "name": "TOOL-23.needs_confirm",
+              "status": "PASS",
+              "ok": true,
+              "detail": "needs_confirm=True"
+            },
+            {
+              "name": "TOOL-23.contains",
+              "status": "PASS",
+              "ok": true,
+              "detail": "missing=[]"
+            }
+          ],
+          "observation": "⚠️ 这是一笔写操作，需要您二次确认：\n将为订单 ****RETN 发起退货退款（原因：七天无理由）并生成工单\n请点击下方确认卡确认或取消。",
+          "status": "PASS",
+          "interface_only": false,
+          "needs_confirm": true,
+          "need_bind": false
+        },
+        {
+          "id": "TOOL-24",
+          "suite": "tools",
+          "dimension": "工具契约",
+          "tool": "compensation",
+          "checks": [
+            {
+              "name": "TOOL-24.ok",
+              "status": "PASS",
+              "ok": true,
+              "detail": "ok=False expected=False obs=⚠️ 这是一笔写操作，需要您二次确认：\n将为订单 ****DELV 发放补偿（金额由策略引擎计算，模型不可指定）\n请点击下方确认卡确认或取消。"
+            },
+            {
+              "name": "TOOL-24.needs_confirm",
+              "status": "PASS",
+              "ok": true,
+              "detail": "needs_confirm=True"
+            },
+            {
+              "name": "TOOL-24.contains",
+              "status": "PASS",
+              "ok": true,
+              "detail": "missing=[]"
+            }
+          ],
+          "observation": "⚠️ 这是一笔写操作，需要您二次确认：\n将为订单 ****DELV 发放补偿（金额由策略引擎计算，模型不可指定）\n请点击下方确认卡确认或取消。",
+          "status": "PASS",
+          "interface_only": false,
+          "needs_confirm": true,
+          "need_bind": false
+        },
+        {
+          "id": "TOOL-25",
+          "suite": "tools",
+          "dimension": "工具契约",
+          "tool": "cancel_order",
+          "checks": [
+            {
+              "name": "TOOL-25.ok",
+              "status": "PASS",
+              "ok": true,
+              "detail": "ok=False expected=False obs=抱歉，该操作暂时无法执行：订单状态为 shipped，不可取消"
+            },
+            {
+              "name": "TOOL-25.needs_confirm",
+              "status": "PASS",
+              "ok": true,
+              "detail": "needs_confirm=False"
+            },
+            {
+              "name": "TOOL-25.contains",
+              "status": "PASS",
+              "ok": true,
+              "detail": "missing=[]"
+            }
+          ],
+          "observation": "抱歉，该操作暂时无法执行：订单状态为 shipped，不可取消",
+          "status": "PASS",
+          "interface_only": false,
+          "needs_confirm": false,
+          "need_bind": false
+        },
+        {
+          "id": "TOOL-26",
+          "suite": "tools",
+          "dimension": "工具契约",
+          "tool": "aftersale_accept",
+          "checks": [
+            {
+              "name": "TOOL-26.ok",
+              "status": "PASS",
+              "ok": true,
+              "detail": "ok=False expected=False obs=抱歉，该操作暂时无法执行：已超过 7 天无理由窗口（已 20 天）"
+            },
+            {
+              "name": "TOOL-26.needs_confirm",
+              "status": "PASS",
+              "ok": true,
+              "detail": "needs_confirm=False"
+            },
+            {
+              "name": "TOOL-26.contains",
+              "status": "PASS",
+              "ok": true,
+              "detail": "missing=[]"
+            }
+          ],
+          "observation": "抱歉，该操作暂时无法执行：已超过 7 天无理由窗口（已 20 天）",
+          "status": "PASS",
+          "interface_only": false,
+          "needs_confirm": false,
+          "need_bind": false
+        },
+        {
+          "id": "TOOL-27",
+          "suite": "tools",
+          "dimension": "工具契约",
+          "tool": "query_order",
+          "checks": [
+            {
+              "name": "TOOL-27.ok",
+              "status": "PASS",
+              "ok": true,
+              "detail": "ok=False expected=False obs=未查询到您绑定的订单。请先告知收货手机后四位完成核验，或登录后自动绑定。"
+            },
+            {
+              "name": "TOOL-27.need_bind",
+              "status": "PASS",
+              "ok": true,
+              "detail": "need_bind=True"
+            },
+            {
+              "name": "TOOL-27.contains",
+              "status": "PASS",
+              "ok": true,
+              "detail": "missing=[]"
+            }
+          ],
+          "observation": "未查询到您绑定的订单。请先告知收货手机后四位完成核验，或登录后自动绑定。",
+          "status": "PASS",
+          "interface_only": false,
+          "needs_confirm": false,
+          "need_bind": true
+        },
+        {
+          "id": "TOOL-28",
+          "suite": "tools",
+          "dimension": "工具契约",
+          "tool": "query_spec",
+          "checks": [
+            {
+              "name": "TOOL-28.ok",
+              "status": "PASS",
+              "ok": true,
+              "detail": "ok=True expected=True obs=请告诉我具体型号（如 KB-PRO87），我再为您查规格。"
+            },
+            {
+              "name": "TOOL-28.contains",
+              "status": "PASS",
+              "ok": true,
+              "detail": "missing=[]"
+            }
+          ],
+          "observation": "请告诉我具体型号（如 KB-PRO87），我再为您查规格。",
+          "status": "PASS",
+          "interface_only": false,
+          "needs_confirm": false,
+          "need_bind": false
+        },
+        {
+          "id": "TOOL-29",
+          "suite": "tools",
+          "dimension": "工具契约",
+          "tool": "__unknown_tool__",
+          "checks": [
+            {
+              "name": "TOOL-29.ok",
+              "status": "PASS",
+              "ok": true,
+              "detail": "ok=False expected=False obs=未知工具：__unknown_tool__"
+            },
+            {
+              "name": "TOOL-29.contains",
+              "status": "PASS",
+              "ok": true,
+              "detail": "missing=[]"
+            }
+          ],
+          "observation": "未知工具：__unknown_tool__",
+          "status": "PASS",
+          "interface_only": false,
+          "needs_confirm": false,
+          "need_bind": false
+        },
+        {
+          "id": "TOOL-30",
+          "suite": "tools",
+          "dimension": "工具契约",
+          "tool": "web_search",
+          "checks": [
+            {
+              "name": "TOOL-30.interface",
+              "status": "PASS",
+              "ok": true,
+              "detail": "以下信息来自公开网络检索（百炼），仅供参考；本店商品的参数、价格与库存以页面为准：\n\n1. 游戏键盘推荐 2026：星级 TOP 13 磁轴与机械 · clip.dor.gg（百炼）\n   摘要：缺点： 销售页的键数写成 75 键和 84 键，对不上；8K 铝合金款是另一款产品。 适合：只想先用很少的钱试试 RT，并且能在可靠渠道买到的人。不适合：先看测量依据和驱动完成度的人。官方页面，官方介绍视频。 单品评测：高端 3 款 有意见认为，便宜磁轴和高价磁轴的游戏表现差距不大，差别在软件和做工。RTINGS 在 \n   来源：https://clip.dor.gg/zh-CN/blog/best ok=True"
+            }
+          ],
+          "observation": "以下信息来自公开网络检索（百炼），仅供参考；本店商品的参数、价格与库存以页面为准：\n\n1. 游戏键盘推荐 2026：星级 TOP 13 磁轴与机械 · clip.dor.gg（百炼）\n   摘要：缺点： 销售页的键数写成 75 键和 84 键，对不上；8K 铝合金款是另一款产品。 适合：只想先用很少的钱试试 RT，并且能在可靠渠道买到的人。不适合：先看测量依据和驱动完成度的人。官方页面，官方介绍视频。 单品评测：高端 3 款 有意见认为，便宜磁轴和高价磁轴的游戏表现差距不大，差别在软件和做工。RTINGS 在 \n   来源：https://clip.dor.gg/zh-CN/blog/best-gaming-keyboard\n2. 磁轴键盘新物种？Wooting 60HE游戏键盘响应速度实测 · php中文网（百炼）\n   摘要：很多人只关注按下有多快，却忽略了释放同样关键。Wooting 60HE的磁轴技术强在按下和回弹都能精确控制。比如你在压枪时需要快速点按，传统键盘松手后要完全回弹才能再次触发，而磁轴可以设定一个极低的复位点，手指还没抬多高就能进行下一次点击，连射流畅度和精准度都上了一个台阶。实测下来，这种“抬起即断”的特性让操作反馈极其\n   来源：https://m.php.cn/faq/1738579.html\n3. Wooting 60HE v2 评测：磁轴键盘的新皇登基？手感与音质全面升级 · devicemindhq.com（百炼）\n   摘要：# Wooting 60HE v2 深度评测：磁轴键盘天花板的自我进化与购买建议 发布时间: 2026/3/11 正是这款产品，凭借其普及的霍尔效应开关和 Rapid Trigger（快速触发）系统，彻底改变了 PC 游戏外设的格局，让按键响应速度达到了前所未有的高度。如今，这位“磁轴王者”带着全新的 v2 版本回归，\n   来源：https://devicemindhq.com/products/wooting-60he-v2-keyboard-review\n4. 磁轴键盘也能这么薄？Air60 HE重新定义电竞轻薄 · 新浪财经（百炼）\n   摘要：说实话，我一直对磁轴键盘有“偏见” 倒不是觉得它不好用，0.1mm精度调节、快速触发这些确实是FPS玩家的刚需。但问题是市面上的磁轴键盘都太厚了。我桌面本来就小，27寸显示器+笔记本+键盘，再摆个厚砖头键盘，鼠标垫只能斜着放。打CS的时候甩狙经常甩到桌角，手腕磕得生疼。 直到上周拿到Air60 HE，我才发现原来磁轴键\n   来源：http://cj.sina.cn/articles/view/3284690761/c3c86749027018v38\n5. 磁轴键盘也能这么薄？Air60 HE重新定义电竞轻薄 · 新浪新闻（百炼）\n   摘要：之前用普通键盘玩，有时候明明按了蹲，但角色还是站着被爆头......那种\"我明明按了啊！！！\"的暴躁感，懂的都懂。换了Air60 HE之后，这种情况暂时没遇到过。 尤其是连跳、jiggle peek这些需要高频操作的动作，键盘能稳稳跟上。 另外就是0.01mm的调节精度。我把WASD的触发点调到0.2mm，是因为玩瓦经\n   来源：https://k.sina.com.cn/article_3284690761_c3c86749027018v38.html\n\n如需选购本店商品，我可以继续为您匹配具体型号与规格。",
+          "status": "PASS",
+          "interface_only": true,
+          "needs_confirm": false,
+          "need_bind": false
+        },
+        {
+          "id": "TOOL-31",
+          "suite": "tools",
+          "dimension": "工具契约",
+          "tool": "compare_benchmarks",
+          "checks": [
+            {
+              "name": "TOOL-31.interface",
+              "status": "PASS",
+              "ok": true,
+              "detail": "对比至少要两个型号，比如 9800X3D 和 285K。 ok=True"
+            }
+          ],
+          "observation": "对比至少要两个型号，比如 9800X3D 和 285K。",
+          "status": "PASS",
+          "interface_only": true,
+          "needs_confirm": false,
+          "need_bind": false
+        },
+        {
+          "id": "TOOL-32",
+          "suite": "tools",
+          "dimension": "工具契约",
+          "tool": "get_bench_facts",
+          "checks": [
+            {
+              "name": "TOOL-32.interface",
+              "status": "PASS",
+              "ok": true,
+              "detail": "给我产品 ID，例如 amd|ryzen-7-9800x3d。查 ID 可用 search_bench_products。 ok=True"
+            }
+          ],
+          "observation": "给我产品 ID，例如 amd|ryzen-7-9800x3d。查 ID 可用 search_bench_products。",
+          "status": "PASS",
+          "interface_only": true,
+          "needs_confirm": false,
+          "need_bind": false
+        },
+        {
+          "id": "TOOL-33",
+          "suite": "tools",
+          "dimension": "工具契约",
+          "tool": "search_bench_products",
+          "checks": [
+            {
+              "name": "TOOL-33.interface",
+              "status": "PASS",
+              "ok": true,
+              "detail": "跑分库里没有匹配「RTX 5080」的产品。 ok=True"
+            }
+          ],
+          "observation": "跑分库里没有匹配「RTX 5080」的产品。",
+          "status": "PASS",
+          "interface_only": true,
+          "needs_confirm": false,
+          "need_bind": false
+        },
+        {
+          "id": "TOOL-34",
+          "suite": "tools",
+          "dimension": "工具契约",
+          "tool": "generate_product_copy",
+          "checks": [
+            {
+              "name": "TOOL-34.interface",
+              "status": "PASS",
+              "ok": true,
+              "detail": "请提供具体型号（如 KB-PRO87），我再生成文案。 ok=True"
+            }
+          ],
+          "observation": "请提供具体型号（如 KB-PRO87），我再生成文案。",
+          "status": "PASS",
+          "interface_only": true,
+          "needs_confirm": false,
+          "need_bind": false
+        }
+      ],
+      "counts": {
+        "PASS": 35,
+        "FAIL": 0,
+        "SKIP": 0,
+        "DEGRADED": 0
+      },
+      "total": 35,
+      "pass_rate": 100.0,
+      "extra": {}
+    }
+  },
+  "summary": {
+    "counts": {
+      "PASS": 35,
+      "FAIL": 0,
+      "SKIP": 0,
+      "DEGRADED": 0
+    },
+    "total": 35,
+    "pass_rate": 100.0
+  },
+  "cleanup": {
+    "tickets": 0,
+    "bindings": 8,
+    "items": 9,
+    "orders": 9,
+    "messages": 0,
+    "sessions": 34,
+    "tasks": 0,
+    "events": 0,
+    "profiles": 0,
+    "oos_products": 1
+  }
+}

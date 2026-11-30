@@ -112,10 +112,10 @@ class AppError(Exception):
 
 
 def rate_limit_kind(exc: Exception) -> str:
-    """区分 429 的两种语义（TokenPlan 限速说明）。
+    """区分 429 的两种语义（上游限速说明）。
 
     - rate_limit_exceeded / rate_limit_error：RPM/TPM 触顶 → 指数退避可重试
-    - quota_exceeded：5 小时 / 7 天墨点额度耗尽 → **禁止自动重试**，重试只会
+    - quota_exceeded：周期额度耗尽 → **禁止自动重试**，重试只会
       继续撞 429 并污染全局限流器的自适应间隔。
 
     OpenAI SDK 的 body 是 dict；也兼容 response.json() 与纯文本异常消息。
