@@ -129,7 +129,7 @@ async def main() -> None:
         "elapsed_s": round(time.perf_counter() - t0, 2),
         "checks": checks,
     }
-    out = ROOT / "docs" / "reports" / "bridge_test_report.json"
+    out = ROOT / "report" / "bridge_test_report.json"
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
     print(f"\n{passed}/{len(checks)} passed -> {out}")

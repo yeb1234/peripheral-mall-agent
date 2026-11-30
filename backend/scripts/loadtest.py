@@ -103,7 +103,7 @@ def main() -> None:
 
     result = asyncio.run(run(args))
     print(json.dumps(result, ensure_ascii=False, indent=2))
-    out = Path(args.out) if args.out else ROOT / "docs" / "reports" / f"loadtest_{args.target}.json"
+    out = Path(args.out) if args.out else ROOT / "report" / f"loadtest_{args.target}.json"
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(result, ensure_ascii=False, indent=2), encoding="utf-8")
     print(f"[loadtest] saved -> {out}")

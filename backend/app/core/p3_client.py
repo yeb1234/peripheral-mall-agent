@@ -20,7 +20,10 @@ import json
 import logging
 import time
 
+import httpx
+
 from app.config import settings
+from app.core import observability as obs
 
 log = logging.getLogger(__name__)
 
@@ -42,11 +45,18 @@ async def _call_once(tool: str, args: dict, timeout: float | None) -> dict:
     from mcp.client.streamable_http import streamable_http_client
 
     async def _run() -> dict:
-        async with streamable_http_client(settings.P3_MCP_URL) as streams:
-            read, write = streams[0], streams[1]
-            async with ClientSession(read, write) as session:
-                await session.initialize()
-                result = await session.call_tool(tool, args)
+        # MCP 走 HTTP：把当前 traceparent 注入请求头，P3 侧（若接 OTel）可直接续树
+        headers = obs.outbound_headers()
+        async with httpx.AsyncClient(
+            headers=headers, timeout=settings.P3_MCP_TIMEOUT,
+        ) as http_client:
+            async with streamable_http_client(
+                settings.P3_MCP_URL, http_client=http_client,
+            ) as streams:
+                read, write = streams[0], streams[1]
+                async with ClientSession(read, write) as session:
+                    await session.initialize()
+                    result = await session.call_tool(tool, args)
         if getattr(result, "isError", False):
             text = result.content[0].text if result.content else "P3 返回错误"
             return {"error": text}

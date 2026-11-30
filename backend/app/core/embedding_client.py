@@ -131,6 +131,33 @@ class SiliconFlowEmbedder:
         }
 
     async def embed(self, texts: list[str], *, persist: bool = True) -> dict:
+        """批量嵌入（可观测包装）：仅在已有 trace 内补一层 embedding span。
+
+        后台同步/启动预热没有活跃 trace，直接走实现体，避免给 Langfuse 造孤儿子树。
+        """
+        from app.core import observability as obs
+
+        # 没有活跃 turn（启动预热 / 后台同步）就直接跑实现体：
+        # 既不初始化 Langfuse，也不给 UI 造孤立的 embedding trace。
+        if not obs.in_turn():
+            return await self._embed_impl(texts, persist=persist)
+
+        with obs.span(
+            "embedding.bge-m3",
+            as_type="embedding",
+            input={"texts": len(texts or []), "model": self.model},
+        ) as sp:
+            out = await self._embed_impl(texts, persist=persist)
+            sp.update(output={
+                "ok": out.get("ok"), "new": out.get("new"),
+                "cached": out.get("cached"), "dim": out.get("dim"),
+                "degraded": out.get("degraded"),
+            })
+            if out.get("tokens"):
+                sp.usage({"input": int(out["tokens"]), "total": int(out["tokens"])})
+            return out
+
+    async def _embed_impl(self, texts: list[str], *, persist: bool = True) -> dict:
         """批量嵌入。返回与 texts 等长的 vectors（失败则为 None + degraded=True）。"""
         t0 = time.perf_counter()
         _load_cache()

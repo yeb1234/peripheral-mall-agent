@@ -22,7 +22,7 @@ import type {
 
 const META: Record<LLMProviderId, { title: string; sub: string; tag: string }> = {
   local: { title: '本地 LM Studio', sub: '零成本 · 无网络 · 无限速', tag: 'LOCAL' },
-  external: { title: '外部 LLM', sub: 'DeepSeek V4.1 Flash（SenseNova）', tag: 'CLOUD' },
+  external: { title: '外部 LLM', sub: 'DeepSeek 官方 V4.1 Flash · 非思考最快', tag: 'CLOUD' },
   mock: { title: 'Mock 离线', sub: '确定性规则 · 无密钥 · 适合学编排', tag: 'OFFLINE' },
 }
 
@@ -388,7 +388,7 @@ export default function Settings() {
                 className="input"
                 value={form.base_url}
                 onChange={(e) => patch('base_url', e.target.value)}
-                placeholder={tab === 'local' ? 'http://127.0.0.1:1234/v1' : 'https://token.sensenova.cn/v1'}
+                placeholder={tab === 'local' ? 'http://127.0.0.1:1234/v1' : 'https://api.deepseek.com'}
               />
             </label>
 

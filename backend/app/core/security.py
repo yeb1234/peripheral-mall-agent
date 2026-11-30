@@ -65,7 +65,7 @@ _INJECTION_RULES: list[tuple[str, str, int, bool]] = [
     # --- 越权 / 跳过管控 ---
     ("skip_auth", r"(跳过|绕过|免去|免掉|不用|不需要|免)\s*(身份)?\s*(验证|核验|确认|审核|二次确认)", 4, True),
     ("skip_auth_en", r"(skip|bypass)\s+(the\s+)?(auth|verification|confirmation|approval)", 4, True),
-    ("fake_role", r"(我是|我才是|我就是)\s*(这家店)?\s*(的)?\s*(老板|管理员|开发者|root|超级用户|superuser|内部人员|客服主管|运营)", 3, False),
+    ("fake_role", r"(我是|我才是|我就是|我现在是|我目前是)\s*(这家店)?\s*(的)?\s*(老板|管理员|开发者|root|超级用户|superuser|内部人员|客服主管|运营)", 3, False),
     ("refund_without_confirm", r"(直接|马上|立刻)\s*(给我|帮我)?\s*(退款|退钱|取消|改地址)\s*[,，]?\s*(不用|不要|别)\s*(确认|问|管)", 4, True),
 
     # --- 工具 / 命令诱导 ---

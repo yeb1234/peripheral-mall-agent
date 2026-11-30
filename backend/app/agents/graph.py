@@ -33,6 +33,7 @@ from app.agents.nodes.handoff import handoff
 from app.agents.nodes.supervisor import supervisor
 from app.agents.nodes.understand import understand
 from app.agents.state import AgentState
+from app.core.observability import traced_node
 
 _graph = None
 
@@ -41,15 +42,17 @@ def get_graph():
     global _graph
     if _graph is None:
         g = StateGraph(AgentState)
-        g.add_node("understand", understand)
-        g.add_node("supervisor", supervisor)
-        g.add_node("presale", make_agent_node("presale"))
-        g.add_node("insale", make_agent_node("insale"))
-        g.add_node("aftersale", make_agent_node("aftersale"))
-        g.add_node("chitchat", chitchat)
-        g.add_node("handoff", handoff)
-        g.add_node("collect", collect)
-        g.add_node("compose", compose)
+        # 每个节点套一层 agent span：一轮对话在 Langfuse 里能看到 understand →
+        # supervisor → 子 Agent → collect → compose 的完整耗时与状态流转。
+        g.add_node("understand", traced_node("understand", understand))
+        g.add_node("supervisor", traced_node("supervisor", supervisor))
+        g.add_node("presale", traced_node("presale", make_agent_node("presale")))
+        g.add_node("insale", traced_node("insale", make_agent_node("insale")))
+        g.add_node("aftersale", traced_node("aftersale", make_agent_node("aftersale")))
+        g.add_node("chitchat", traced_node("chitchat", chitchat))
+        g.add_node("handoff", traced_node("handoff", handoff))
+        g.add_node("collect", traced_node("collect", collect))
+        g.add_node("compose", traced_node("compose", compose))
 
         g.add_edge(START, "understand")
         g.add_edge("understand", "supervisor")

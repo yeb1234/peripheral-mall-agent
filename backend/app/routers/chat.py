@@ -15,6 +15,7 @@ from sse_starlette.sse import EventSourceResponse
 
 from app.config import settings
 from app.core import auth
+from app.core import observability as obs
 from app.core.errors import AppError, ErrorCode
 from app.db.session import get_db
 from app.schemas import ChatRequest, ConfirmRequest, VerifyRequest
@@ -35,6 +36,15 @@ async def chat_stream(req: ChatRequest, request: Request, db=Depends(get_db)):
     错误代码控制：任何异常都被捕获并转换为带错误码的 `error` 事件，
     且无论成功失败都发送 `done`，前端据此解除 loading，绝不卡在空气泡。
     """
+
+    # 入站 trace 上下文：traceparent（W3C）→ X-Trace-Id → X-Task-Id（确定性派生）→ 新建。
+    # 这样上游系统（P3/P6/网关）发来的请求会接进同一棵 trace 树，而不是另起一条孤立记录。
+    trace_id = obs.resolve_trace_id(request.headers)
+    trace_meta = {}
+    if request.headers.get("x-task-id"):
+        trace_meta["inbound_task_id"] = request.headers["x-task-id"][:64]
+    if request.headers.get("x-request-id"):
+        trace_meta["request_id"] = request.headers["x-request-id"][:64]
 
     async def event_gen() -> AsyncGenerator[dict, None]:
         # ---- 身份：签名 token 优先；没有 token 时按环境策略决定放行还是拒绝 ----
@@ -65,6 +75,7 @@ async def chat_stream(req: ChatRequest, request: Request, db=Depends(get_db)):
                 channel=req.channel, message=req.message,
                 client_ip=(request.client.host if request.client else ""),
                 identity_mode=identity_mode,
+                trace_id=trace_id, trace_meta=trace_meta,
             )
         except AppError as e:  # 服务端已尽力兜底，这里仍是最后一道防线
             yield _emit("error", e.to_dict())
@@ -98,11 +109,15 @@ async def chat_stream(req: ChatRequest, request: Request, db=Depends(get_db)):
             "deduped": bool(result.get("deduped")),
             "dedup_sim": result.get("dedup_sim"),
             "identity_mode": result.get("identity_mode") or "unsigned",
+            # 可观测：本轮 trace 与 token 账，前端控制台/演示页可直接点开 Langfuse
+            "trace_id": result.get("trace_id"),
+            "trace_url": result.get("trace_url"),
+            "tokens": result.get("tokens") or {},
         }
         yield _emit("meta", meta)
         yield _emit("done", "{}")
 
-    return EventSourceResponse(event_gen())
+    return EventSourceResponse(event_gen(), headers={"X-Trace-Id": trace_id} if trace_id else None)
 
 
 @router.post("/verify")

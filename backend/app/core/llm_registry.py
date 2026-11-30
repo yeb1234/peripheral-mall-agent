@@ -3,7 +3,7 @@ LLM 提供方注册表 —— 运行时可切换，无需重启服务。
 
 三种提供方：
 - local    ：LM Studio / vLLM 等本机 OpenAI 协议端点（默认 http://127.0.0.1:1234/v1）
-- external ：外部 LLM（如 DeepSeek V4.1 Flash via SenseNova）
+- external ：外部 LLM（默认 DeepSeek 官方 V4.1 Flash，非思考最快模式）
 - mock     ：内置确定性决策，无网络、无密钥，适合离线学习整个 Agent 编排
 
 设计要点：
@@ -54,7 +54,7 @@ def _defaults() -> dict:
                 "model": "",
             },
             "external": {
-                "label": "外部 LLM（DeepSeek / SenseNova）",
+                "label": "DeepSeek 官方 · V4.1 Flash（非思考/最快）",
                 "base_url": settings.OPENAI_BASE_URL,
                 "model": settings.OPENAI_MODEL,
             },

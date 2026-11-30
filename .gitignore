@@ -37,3 +37,4 @@ interview/
 backend/*.db-shm
 backend/*.db-wal
 backend/.embed_cache.json.gz
+backend/logs/

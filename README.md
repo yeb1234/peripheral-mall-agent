@@ -173,13 +173,13 @@ P4Gear/
 ├── p4-assets/               # 商品源数据、图片与文案资产
 ├── docs/
 │   ├── images/              # 架构图与界面截图
-│   ├── reports/             # 测试与压测报告（机器可读）
 │   ├── ARCHITECTURE.md      # 分层、链路与关键设计
 │   ├── OPS_RUNBOOK.md
 │   ├── P4-P6-BRIDGE.md
 │   ├── P3-MCP-INTEGRATION.md
 │   ├── SOURCE-PRIORITY.md
 │   └── README.md            # 文档索引
+├── report/                  # 测试、压测与质量报告（机器可读）
 ├── docker-compose.yml
 └── .env.example
 ```
@@ -195,15 +195,21 @@ P4Gear/
 
 | 套件 | 命令 | 当前结果 |
 | --- | --- | --- |
-| 对话全量 | `python backend/scripts/probe_full.py` | 22/22 |
-| 安全动态 | `python backend/scripts/probe_security.py` | 36/36 |
+| E2E 对话 | `python backend/scripts/eval_p4.py --suite e2e` | 54/54 |
+| 工具契约 | `python backend/scripts/eval_p4.py --suite tools` | 35/35 |
+| NLU | `python backend/scripts/eval_p4.py --suite nlu` | 24/24 |
+| 安全动态 | `python backend/scripts/eval_p4.py --suite security` | 36/36 |
+| 系统质量 | `python backend/scripts/eval_p4.py --suite system` | 1/1 |
+| 汇总报告 | `python backend/scripts/build_quality_report.py` | 150/150 |
 | 跨系统桥接 | `python backend/scripts/probe_bridge.py` | 13/13 |
 | 信源路由 | `python backend/scripts/probe_sources.py` | 7/7 |
 | 结构自检 | `python backend/scripts/check_structure.py` | 0 ERROR / 9 WARN |
 | 静态扫描 | `python backend/scripts/security_scan.py --strict` | 110 文件 0 FAIL / 3 WARN |
 | 前端构建 | `npm run build`（frontend） | exit 0 |
 
-性能基线（本机，10 并发 100 请求）：商品接口 303.8 rps、P50 29.8ms、P95 55.8ms、0 错误；向量检索 2.7 rps、P50 1.8s，瓶颈在每次查询的在线 embedding，pgvector 本身为毫秒级。报告在 [docs/reports](docs/reports/)。
+完整质量报告：[report/P4_QUALITY_REPORT.md](report/P4_QUALITY_REPORT.md)（HTML 版同名）。HTML 交付演示：[p4gear-agent-demo.html](p4gear-agent-demo.html)。
+
+性能基线（本机，10 并发 100 请求）：商品接口 303.8 rps、P50 29.8ms、P95 55.8ms、0 错误；向量检索 2.7 rps、P50 1.8s，瓶颈在每次查询的在线 embedding，pgvector 本身为毫秒级。报告在 [report](report/)。
 
 ```bash
 # 压测

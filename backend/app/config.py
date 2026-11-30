@@ -38,6 +38,11 @@ class Settings(BaseSettings):
     OPENAI_BASE_URL: str = "https://api.openai.com/v1"
     OPENAI_MODEL: str = "gpt-4o-mini"
     LOCAL_LLM_API_KEY: str = "lm-studio"   # 本地端点占位密钥，不是真凭据
+    # DeepSeek 官方端点默认开启思考模式；客服场景优先低延迟，默认关闭。
+    # disabled = 非思考（最快）| enabled = 思考 | default = 不传，由端点决定。
+    LLM_THINKING_MODE: str = "disabled"
+    LLM_TIMEOUT: float = 30.0              # 单次 HTTP 超时（秒）
+    LLM_MAX_TOKENS: int = 2048             # 客服回复上限；0 = 不传，使用端点默认
 
     # ---- 第一层语义理解（NLU：改写 + 意图识别 + 槽位 + 多意图拆解）----
     # auto：直白业务句走确定性规则短路（省一次模型调用），只有指代消解、
@@ -148,6 +153,19 @@ class Settings(BaseSettings):
     IP_RATE_LIMIT: int = 60                # 单 IP 每窗口对话次数（防换身份绕过）
     DEDUP_WINDOW: int = 120                # 重复/近义问句复用回复的窗口（秒）
     DEDUP_SIM: float = 0.72                 # 3-gram Jaccard 阈值
+
+    # ---- 可观测：Langfuse v4（自托管 OTel）----
+    # 没配 key 或 SDK 起不来时自动降级为 no-op，业务照常跑。
+    # 一次对话 = 一个 trace：节点/工具/模型调用都是子 span，token 计在 generation 上。
+    LANGFUSE_ENABLED: bool = True
+    LANGFUSE_HOST: str = "http://127.0.0.1:1275"
+    LANGFUSE_PUBLIC_KEY: str = ""
+    LANGFUSE_SECRET_KEY: str = ""
+    LANGFUSE_ENVIRONMENT: str = "p4gear"     # UI 里按 environment 过滤本项目
+    LANGFUSE_RELEASE: str = "p4gear@local"
+    LANGFUSE_SAMPLE_RATE: float = 1.0
+    # 是否把对话正文/模型输入输出写进 trace；自托管本地可开，接云端前建议关掉
+    LANGFUSE_CAPTURE_PAYLOADS: bool = True
 
     # ---- Web ----
     CORS_ORIGINS: str = "http://localhost:5173,http://127.0.0.1:5173"

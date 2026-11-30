@@ -38,10 +38,14 @@ services:
       DATABASE_URL: postgresql+asyncpg://p4:p4pass@db:5432/p4agent
       CACHE_BACKEND: redis
       REDIS_URL: redis://redis:6379/0
-      LLM_BACKEND: mock            # 想接真模型改 openai
-      OPENAI_BASE_URL: ${OPENAI_BASE_URL:-https://api.openai.com/v1}
-      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
-      OPENAI_MODEL: ${OPENAI_MODEL:-gpt-4o-mini}
+      LLM_BACKEND: ${LLM_BACKEND:-openai}
+      OPENAI_BASE_URL: ${OPENAI_BASE_URL:-https://api.deepseek.com}
+      # 密钥只从 backend/.env 的 OPENAI_API_KEY 进入容器；这里不要用空值覆盖
+      OPENAI_MODEL: ${OPENAI_MODEL:-deepseek-flash}
+      LLM_THINKING_MODE: ${LLM_THINKING_MODE:-disabled}
+      LLM_TIMEOUT: ${LLM_TIMEOUT:-30}
+      LLM_MAX_TOKENS: ${LLM_MAX_TOKENS:-2048}
+      LLM_MIN_INTERVAL: ${LLM_MIN_INTERVAL:-0}
       CORS_ORIGINS: http://localhost:5173
       # pgvector + 文件资产：向量只写 PG，文档/驱动落挂载卷
       PGVECTOR_ENABLED: "true"
